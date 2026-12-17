@@ -24,8 +24,8 @@ CPP_WRAPPER(wii::wpad)
 #define WPAD_BTN_HOME 0x8000
 #define WPAD_BTN_REPEAT 0x80000000
 
-typedef void * (WPADAlloc)(u32 size);
-typedef bool (WPADFree)(void * ptr);
+typedef void *(WPADAlloc) (u32 size);
+typedef bool(WPADFree)(void * ptr);
 
 UNKNOWN_FUNCTION(noAlloc)
 UNKNOWN_FUNCTION(noFree)
@@ -117,6 +117,5 @@ UNKNOWN_FUNCTION(WPADiCreateKey)
 UNKNOWN_FUNCTION(WPADiCreateKeyFor3rd)
 UNKNOWN_FUNCTION(WPADiDecode)
 UNKNOWN_FUNCTION(DEBUGPrint)
-
 
 CPP_WRAPPER_END()

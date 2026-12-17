@@ -26,7 +26,7 @@ USING(wii::os::OSContext)
 #define OS_ERROR_FP_EXCEPTION 16
 #define OS_ERROR_MAX 17
 
-typedef void (*OSErrorHandler)(u16 error, OSContext* context, u32 dsisr, u32 dar, ...);
+typedef void (*OSErrorHandler)(u16 error, OSContext * context, u32 dsisr, u32 dar, ...);
 extern OSErrorHandler __OSErrorTable[OS_ERROR_MAX];
 
 DECOMP_STATIC(char __OSUnhandledException_msg1[])
@@ -37,10 +37,9 @@ ATTRIBUTE_FORMAT(printf, 1, 2) void OSReport(const char * message, ...);
 UNKNOWN_FUNCTION(OSVReport)
 
 // Weak symbol, game overrides with its own
-ATTRIBUTE_FORMAT(printf, 3, 4) void OSPanic(const char * filename, s32 line,
-                                            const char * msg, ...);
+ATTRIBUTE_FORMAT(printf, 3, 4) void OSPanic(const char * filename, s32 line, const char * msg, ...);
 
 UNKNOWN_FUNCTION(OSSetErrorHandler)
-void __OSUnhandledException(u8 exception, OSContext* context, u32 dsisr, u32 dar);
+void __OSUnhandledException(u8 exception, OSContext * context, u32 dsisr, u32 dar);
 
 CPP_WRAPPER_END()

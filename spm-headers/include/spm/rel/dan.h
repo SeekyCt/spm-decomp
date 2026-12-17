@@ -2,8 +2,8 @@
 
 #include <common.h>
 #include <evt_cmd.h>
-#include <spm/evt_door.h>
-#include <spm/evt_shop.h>
+#include <spm/evt/evt_door.h>
+#include <spm/evt/evt_shop.h>
 #include <spm/npcdrv.h>
 
 CPP_WRAPPER(spm::dan)
@@ -36,8 +36,8 @@ SIZE_ASSERT(DanEnemy, 0xc)
 // A definition of one pit room, read from pitText
 typedef struct
 {
-        // flags for parts of the map to enable
-        // ( https://cdn.discordapp.com/attachments/498246688130203658/858790159141830716/pitparts.png )
+    // flags for parts of the map to enable
+    // ( https://cdn.discordapp.com/attachments/498246688130203658/858790159141830716/pitparts.png )
     u32 map;
     s32 item; // only used in chest rooms
     s32 doorCount; // amount of used entries in the doors array
@@ -165,7 +165,8 @@ EVT_DECLARE_USER_FUNC(evt_dan_get_door_names, 2)
 EVT_DECLARE_USER_FUNC(evt_dan_get_exit_door_name_l, 1)
 
 /*
-    Get the template id and amount of the enemy to spawn for an index into this map's <enemy> entries
+    Get the template id and amount of the enemy to spawn for an index into this map's <enemy>
+   entries
 */
 // evt_dan_get_enemy_info(s32 no, s32 enemyIdx, &s32 templateId, &s32 num)
 EVT_DECLARE_USER_FUNC(evt_dan_get_enemy_info, 4)

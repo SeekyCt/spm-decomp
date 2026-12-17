@@ -14,8 +14,8 @@ USING(spm::memory::SmartAllocation)
 USING(spm::pausewin::PausewinEntry)
 
 struct _AcEntry;
-typedef void (AcFunc)(struct _AcEntry * entry);
-typedef void (AcDispFunc)(s8 camId, struct _AcEntry * entry);
+typedef void(AcFunc)(struct _AcEntry * entry);
+typedef void(AcDispFunc)(s8 camId, struct _AcEntry * entry);
 
 // Require wii remote pointed at screen
 #define AC_FLAG_POINTER 4
@@ -26,28 +26,28 @@ typedef void (AcDispFunc)(s8 camId, struct _AcEntry * entry);
 
 typedef struct _AcEntry
 {
-/* 0x00 */ u16 flags;
-/* 0x02 */ u8 unknown_0x2[0x4 - 0x2];
-/* 0x04 */ s32 type;
-/* 0x08 */ s32 results;
-/* 0x0C */ void * acDefEntry;
-/* 0x10 */ const char * name;
-/* 0x14 */ s32 pausewinEntryId;
-/* 0x18 */ s64 startTime;
-/* 0x20 */ u8 unknown_0x20[0x28 - 0x20];
-/* 0x28 */ s32 state;
-/* 0x2C */ AcFunc * initFunc;
-/* 0x30 */ AcFunc * mainFunc;
-/* 0x34 */ AcFunc * deleteFunc;
-/* 0x38 */ AcDispFunc * dispFunc;
-/* 0x3C */ u8 unknown_0x3c[0x40 - 0x3c];
+    u16 flags; ///< [0x0]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
+    s32 type; ///< [0x4]
+    s32 results; ///< [0x8]
+    void * acDefEntry; ///< [0xC]
+    const char * name; ///< [0x10]
+    s32 pausewinEntryId; ///< [0x14]
+    s64 startTime; ///< [0x18]
+    u8 unknown_0x20[0x28 - 0x20]; ///< [0x20]
+    s32 state; ///< [0x28]
+    AcFunc * initFunc; ///< [0x2C]
+    AcFunc * mainFunc; ///< [0x30]
+    AcFunc * deleteFunc; ///< [0x34]
+    AcDispFunc * dispFunc; ///< [0x38]
+    u8 unknown_0x3c[0x40 - 0x3c]; ///< [0x3C]
 } AcEntry;
 SIZE_ASSERT(AcEntry, 0x40)
 
 typedef struct
 {
-/* 0x0 */ s32 num; // 4
-/* 0x4 */ AcEntry * entries; // array of num length
+    s32 num; ///< [0x0] 4
+    AcEntry * entries; ///< [0x4] array of num length
 } AcWork;
 SIZE_ASSERT(AcWork, 0x8)
 
@@ -56,11 +56,11 @@ DECOMP_STATIC(AcWork * acdrv_wp)
 
 typedef struct
 {
-/* 0x00 */ AcFunc * initFunc;
-/* 0x04 */ AcFunc * mainFunc;
-/* 0x08 */ AcFunc * deleteFunc;
-/* 0x0C */ AcDispFunc * dispFunc;
-/* 0x10 */ const char * msgName;
+    AcFunc * initFunc; ///< [0x0]
+    AcFunc * mainFunc; ///< [0x4]
+    AcFunc * deleteFunc; ///< [0x8]
+    AcDispFunc * dispFunc; ///< [0xC]
+    const char * msgName; ///< [0x10]
 } AcDef;
 SIZE_ASSERT(AcDef, 0x14)
 

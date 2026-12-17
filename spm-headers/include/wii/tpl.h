@@ -6,8 +6,8 @@
 #pragma once
 
 #include <common.h>
-#include <wii/os.h>
 #include <wii/gx.h>
+#include <wii/os.h>
 
 CPP_WRAPPER(wii::tpl)
 
@@ -17,21 +17,21 @@ USING(wii::gx::GXTexObj)
 
 enum ImageFormat
 {
-/* 0x0 */ IMG_FMT_I4,
-/* 0x1 */ IMG_FMT_I8,
-/* 0x2 */ IMG_FMT_IA4,
-/* 0x3 */ IMG_FMT_IA8,
-/* 0x4 */ IMG_FMT_RGB565,
-/* 0x5*/ IMG_FMT_RGB5A3,
-/* 0x6 */ IMG_FMT_RGBA32,
-/* 0x7 */ IMG_FMT_7,
-/* 0x8 */ IMG_FMT_C4,
-/* 0x9 */ IMG_FMT_C8,
-/* 0xA */ IMG_FMT_C14X2,
-/* 0xB */ IMG_FMT_11,
-/* 0xC */ IMG_FMT_12,
-/* 0xD */ IMG_FMT_13,
-/* 0xE */ IMG_FMT_CMPR
+    IMG_FMT_I4     = 0,  ///< [0x0]
+    IMG_FMT_I8     = 1,  ///< [0x1]
+    IMG_FMT_IA4    = 2,  ///< [0x2]
+    IMG_FMT_IA8    = 3,  ///< [0x3]
+    IMG_FMT_RGB565 = 4,  ///< [0x4]
+    IMG_FMT_RGB5A3 = 5,  ///< [0x5]
+    IMG_FMT_RGBA32 = 6,  ///< [0x6]
+    IMG_FMT_7      = 7,  ///< [0x7]
+    IMG_FMT_C4     = 8,  ///< [0x8]
+    IMG_FMT_C8     = 9,  ///< [0x9]
+    IMG_FMT_C14X2  = 10, ///< [0xA]
+    IMG_FMT_11     = 11, ///< [0xB]
+    IMG_FMT_12     = 12, ///< [0xC]
+    IMG_FMT_13     = 13, ///< [0xD]
+    IMG_FMT_CMPR   = 14  ///< [0xE]
 };
 
 typedef struct

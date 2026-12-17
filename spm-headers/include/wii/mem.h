@@ -13,70 +13,72 @@ USING(wii::os::OSMutex)
 
 typedef struct _MEMAllocation
 {
-/* 0x0 */ u16 magic; // 'UD' / 'FR'
-/* 0x2 */ u16 flags;
-/* 0x4 */ u32 size;
-/* 0x8 */ struct _MEMAllocation * prev;
-/* 0xC */ struct _MEMAllocation * next;
+    u16 magic;  ///< [0x0] 'UD' / 'FR'
+    u16 flags; ///< [0x2]
+    u32 size; ///< [0x4]
+    struct _MEMAllocation * prev; ///< [0x8]
+    struct _MEMAllocation * next; ///< [0xC]
 } MEMAllocation;
 SIZE_ASSERT(MEMAllocation, 0x10)
 
 typedef struct _MEMEXPHeap
 {
-/* 0x00 */ u32 magic; // 'EXPH'
-/* 0x04 */ struct _MEMEXPHeap * prevHeap;
-/* 0x08 */ struct _MEMEXPHeap * nextHeap;
-/* 0x0C */ u8 unknown_0xc[0x18 -  0xc];
-/* 0x18 */ void * start;
-/* 0x1C */ void * end;
-/* 0x20 */ u8 unknown_0x20[0x3c - 0x20];
-/* 0x3C */ MEMAllocation * firstFree;
-/* 0x40 */ MEMAllocation * lastFree;
-/* 0x44 */ MEMAllocation * firstUsed;
-/* 0x48 */ MEMAllocation * lastUsed;
-/* 0x4C */ u8 unknown_0x4c[0x50 - 0x4c];
+    u32 magic;  ///< [0x0] 'EXPH'
+    struct _MEMEXPHeap * prevHeap; ///< [0x4]
+    struct _MEMEXPHeap * nextHeap; ///< [0x8]
+    u8 unknown_0xc[0x18 - 0xc]; ///< [0xC]
+    void * start; ///< [0x18]
+    void * end; ///< [0x1C]
+    u8 unknown_0x20[0x3c - 0x20]; ///< [0x20]
+    MEMAllocation * firstFree; ///< [0x3C]
+    MEMAllocation * lastFree; ///< [0x40]
+    MEMAllocation * firstUsed; ///< [0x44]
+    MEMAllocation * lastUsed; ///< [0x48]
+    u8 unknown_0x4c[0x50 - 0x4c]; ///< [0x4C]
 } MEMEXPHeap;
 SIZE_ASSERT(MEMEXPHeap, 0x50)
 
 typedef struct
 {
-/* 0x0 */ void * alloc;
-/* 0x4 */ void * free;
+    void * alloc; ///< [0x0]
+    void * free; ///< [0x4]
 } MEMAllocatorFunc;
 SIZE_ASSERT(MEMAllocatorFunc, 8)
 
 typedef struct
 {
-/* 0x0 */ MEMAllocatorFunc * func;
-/* 0x4 */ void * heap;
-/* 0x8 */ u32 heapP0;
-/* 0xC */ u32 heapP1;
+    MEMAllocatorFunc * func; ///< [0x0]
+    void * heap; ///< [0x4]
+    u32 heapP0; ///< [0x8]
+    u32 heapP1; ///< [0xC]
 } MEMAllocator;
 SIZE_ASSERT(MEMAllocator, 0x10)
 
-typedef struct {
-/* 0x0 */ void * prevObject;
-/* 0x4 */ void * nextObject;
+typedef struct
+{
+    void * prevObject; ///< [0x0]
+    void * nextObject; ///< [0x4]
 } MEMLink;
 SIZE_ASSERT(MEMLink, 0x8)
 
-typedef struct {
-/* 0x0 */ void * headObject;
-/* 0x4 */ void * tailObject;
-/* 0x8 */ u16 numObjects;
-/* 0xA */ u16 offset;
+typedef struct
+{
+    void * headObject; ///< [0x0]
+    void * tailObject; ///< [0x4]
+    u16 numObjects; ///< [0x8]
+    u16 offset; ///< [0xA]
 } MEMList;
 SIZE_ASSERT(MEMList, 0xc)
 
 typedef struct
 {
-/* 0x00 */ u32 signature;
-/* 0x04 */ MEMLink link;
-/* 0x0C */ MEMList childList;
-/* 0x18 */ void * heapStart;
-/* 0x1C */ void * heapEnd;
-/* 0x20 */ OSMutex mutex;
-/* 0x38 */ u8 unknown_0x38[0x3c - 0x38];
+    u32 signature; ///< [0x0]
+    MEMLink link; ///< [0x4]
+    MEMList childList; ///< [0xC]
+    void * heapStart; ///< [0x18]
+    void * heapEnd; ///< [0x1C]
+    OSMutex mutex; ///< [0x20]
+    u8 unknown_0x38[0x3c - 0x38]; ///< [0x38]
 } MEMiHeapHead;
 SIZE_ASSERT(MEMiHeapHead, 0x3c)
 

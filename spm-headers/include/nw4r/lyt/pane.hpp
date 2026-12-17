@@ -1,10 +1,10 @@
 #pragma once
 
 #include <common.h>
-#include <msl/new>
 #include <nw4r/lyt/animation.hpp>
 #include <nw4r/lyt/material.hpp>
 #include <nw4r/lyt/resourceAccessor.hpp>
+#include <msl/new>
 
 namespace nw4r {
 namespace lyt {

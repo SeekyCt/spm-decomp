@@ -6,21 +6,23 @@ CPP_WRAPPER(msl::stdarg)
 
 // Based on open_rvl
 
-typedef enum _va_arg_type {
+typedef enum _va_arg_type
+{
     arg_ARGPOINTER,
     arg_WORD,
     arg_DOUBLEWORD,
     arg_ARGREAL
 } _va_arg_type;
 
-typedef struct __va_list_struct {
+typedef struct __va_list_struct
+{
     char gpr;
     char fpr;
-    char* input_arg_area;
-    char* reg_save_area;
+    char * input_arg_area;
+    char * reg_save_area;
 } va_list[1];
 
-void* __va_arg(va_list, int);
+void * __va_arg(va_list, int);
 
 #if (defined __INTELLISENSE__) || (defined __CLANGD__)
 #define va_start(ap, param)

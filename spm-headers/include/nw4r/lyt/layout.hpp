@@ -2,12 +2,12 @@
 
 #include <common.h>
 #include <wii/mem.h>
-#include <msl/new>
 #include <nw4r/lyt/animation.hpp>
 #include <nw4r/lyt/drawInfo.hpp>
 #include <nw4r/lyt/pane.hpp>
 #include <nw4r/lyt/resourceAccessor.hpp>
 #include <nw4r/ut/rect.hpp>
+#include <msl/new>
 
 namespace nw4r {
 namespace lyt {
@@ -26,8 +26,8 @@ public:
     virtual void UnbindAnimation(AnimTransform * pAnimTrans);
     virtual UNKNOWN_FUNCTION(UnbindAllAnimation)
     virtual UNKNOWN_FUNCTION(SetAnimationEnable)
-    virtual void CalculateMtx(const DrawInfo& drawInfo);
-    virtual void Draw(const DrawInfo& drawInfo);
+    virtual void CalculateMtx(const DrawInfo &drawInfo);
+    virtual void Draw(const DrawInfo &drawInfo);
     virtual void Animate(u32 option);
     virtual UNKNOWN_FUNCTION(SetTagProcessor)
 

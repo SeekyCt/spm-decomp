@@ -27,8 +27,14 @@ struct VEC2 : _VEC2
         this->y = y_;
     }
 
-    operator f32*() { return reinterpret_cast<f32*>(this); }
-    operator const f32*() const { return reinterpret_cast<const f32*>(this); }
+    operator f32 *()
+    {
+        return reinterpret_cast<f32 *>(this);
+    }
+    operator const f32 *() const
+    {
+        return reinterpret_cast<const f32 *>(this);
+    }
 };
 SIZE_ASSERT(VEC2, 0x8)
 
@@ -47,8 +53,14 @@ struct VEC3 : _VEC3
         this->z = z_;
     }
 
-    operator Vec3*() { return reinterpret_cast<Vec3*>(this); }
-    operator const Vec3*() const { return reinterpret_cast<const Vec3*>(this); }
+    operator Vec3 *()
+    {
+        return reinterpret_cast<Vec3 *>(this);
+    }
+    operator const Vec3 *() const
+    {
+        return reinterpret_cast<const Vec3 *>(this);
+    }
 };
 SIZE_ASSERT(VEC3, 0xc)
 
@@ -59,9 +71,11 @@ struct _MTX34
 #ifdef DECOMP
         struct
         {
+            // clang-format off
             f32 _00, _01, _02, _03,
                 _10, _11, _12, _13,
                 _20, _21, _22, _23;
+            // clang-format on
         };
 #endif
         f32 m[3][4];
@@ -89,8 +103,14 @@ struct MTX34 : public _MTX34
     // clang-format on
 #endif
 
-    operator MtxRef() { return mtx; }
-    operator MtxRefConst() const { return mtx; }
+    operator MtxRef()
+    {
+        return mtx;
+    }
+    operator MtxRefConst() const
+    {
+        return mtx;
+    }
 };
 SIZE_ASSERT(MTX34, 0x30)
 

@@ -13,7 +13,7 @@ public:
     virtual ~DrawInfo();
     DrawInfo();
 
-    void SetViewMtx(const struct math::MTX34 & mtx)
+    void SetViewMtx(const struct math::MTX34 &mtx)
     {
         mViewMtx = mtx;
     }

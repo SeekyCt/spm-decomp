@@ -1,44 +1,46 @@
 #pragma once
 
 #include <common.h>
-#include <wii/mtx.h>
 #include <wii/gx.h>
+#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::fadedrv)
 
 USING(wii::mtx::Vec3)
 USING(wii::gx::GXColor)
 
-typedef struct {
-/* 0x00 */ u16 flags;
-/* 0x02 */ u8 unknown_0x2[0x4 - 0x2];
-/* 0x04 */ s32 transitionType;
-/* 0x08 */ u8 unknown_0x8[0x10 - 0x8];
-/* 0x10 */ s32 entryP2Sign;
-/* 0x14 */ s32 entryP2;
-/* 0x18 */ u8 unknown_0x18[0x20 - 0x18];
-/* 0x20 */ Vec3 fadeCenterPosition;
-/* 0x2C */ u8 unknown_0x2c[0x68 - 0x2c];
-/* 0x68 */ const char * animPoseName;
-/* 0x6C */ u8 unknown_0x6c[0x70 - 0x6c];
-/* 0x70 */ s32 animPoseAnimName;
-/* 0x74 */ s32 unkAnimposeId;
-/* 0x78 */ s32 unkAnimPaperPoseId;
-/* 0x7c */ u8 unknown_0x7c[0x80 - 0x7c];
-/* 0x80 */ void * ip;
-/* 0x84 */ u8 unknown_0x84[0x90 - 0x84];
+typedef struct
+{
+    u16 flags; ///< [0x0]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
+    s32 transitionType; ///< [0x4]
+    u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
+    s32 entryP2Sign; ///< [0x10]
+    s32 entryP2; ///< [0x14]
+    u8 unknown_0x18[0x20 - 0x18]; ///< [0x18]
+    Vec3 fadeCenterPosition; ///< [0x20]
+    u8 unknown_0x2c[0x68 - 0x2c]; ///< [0x2C]
+    const char * animPoseName; ///< [0x68]
+    u8 unknown_0x6c[0x70 - 0x6c]; ///< [0x6C]
+    s32 animPoseAnimName; ///< [0x70]
+    s32 unkAnimposeId; ///< [0x74]
+    s32 unkAnimPaperPoseId; ///< [0x78]
+    u8 unknown_0x7c[0x80 - 0x7c]; ///< [0x7c]
+    void * ip; ///< [0x80]
+    u8 unknown_0x84[0x90 - 0x84]; ///< [0x84]
 } FadeEntry;
 SIZE_ASSERT(FadeEntry, 0x90)
 
-typedef struct {
-/* 0x000 */ u8 unknown_0x0[0x8];
-/* 0x008 */ FadeEntry entries[4];
-/* 0x248 */ u8 unknown_0x248[0x24c - 0x248];
-/* 0x24C */ s32 mapChangeInTransition;
-/* 0x250 */ s32 mapChangeOutTransition;
-/* 0x254 */ s32 fadeOutTime;
-/* 0x258 */ s32 fadeInTime;
-/* 0x25c */ u8 unknown_025c[0x260 - 0x25c];
+typedef struct
+{
+    u8 unknown_0x0[0x8]; ///< [0x0]
+    FadeEntry entries[4]; ///< [0x8]
+    u8 unknown_0x248[0x24c - 0x248]; ///< [0x248]
+    s32 mapChangeInTransition; ///< [0x24C]
+    s32 mapChangeOutTransition; ///< [0x250]
+    s32 fadeOutTime; ///< [0x254]
+    s32 fadeInTime; ///< [0x258]
+    u8 unknown_025c[0x260 - 0x25c]; ///< [0x25c]
 } FadeWork;
 SIZE_ASSERT(FadeWork, 0x260)
 

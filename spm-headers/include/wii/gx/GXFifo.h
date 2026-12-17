@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 
 #include <common.h>
 
@@ -14,13 +14,13 @@ GX_PUBLIC_STRUCT_DECL(GXFifoObj, 128);
 UNKNOWN_FUNCTION(GXCPInterruptHandler)
 UNKNOWN_FUNCTION(GXInitFifoBase)
 UNKNOWN_FUNCTION(CPGPLinkCheck)
-void GXSetCPUFifo(GXFifoObj*);
+void GXSetCPUFifo(GXFifoObj *);
 UNKNOWN_FUNCTION(GXSetGPFifo)
 UNKNOWN_FUNCTION(__GXSaveFifo)
 UNKNOWN_FUNCTION(__GXIsGPFifoReady)
-BOOL GXGetCPUFifo(GXFifoObj*);
-u32 GXGetFifoCount(GXFifoObj*);
-u8 GXGetFifoWrap(GXFifoObj*);
+BOOL GXGetCPUFifo(GXFifoObj *);
+u32 GXGetFifoCount(GXFifoObj *);
+u8 GXGetFifoWrap(GXFifoObj *);
 UNKNOWN_FUNCTION(GXSetBreakPtCallback)
 UNKNOWN_FUNCTION(__GXFifoInit)
 UNKNOWN_FUNCTION(__GXCleanGPFifo)

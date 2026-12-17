@@ -18,9 +18,9 @@ USING(wii::os::RelHeader)
 
 typedef struct
 {
-/* 0x0 */ RelHeader * relFile;
-/* 0x4 */ void * bss;
-/* 0x8 */ bool loaded;
+    RelHeader * relFile; ///< [0x0]
+    void * bss; ///< [0x4]
+    bool loaded; ///< [0x8]
 } RelWork;
 SIZE_ASSERT(RelWork, 0xc)
 

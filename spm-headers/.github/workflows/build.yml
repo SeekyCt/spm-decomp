@@ -4,10 +4,25 @@ on:
   push:
   pull_request:
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
+  check-format:
+    name: Check coding conventions
+    runs-on: ubuntu-latest
+    container: ghcr.io/seekyct/spm-docker:v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Run clang-format
+        run: |
+          shopt -s globstar nullglob
+          clang-format-23 --dry-run --Werror include/**/*.{h,hpp} mod/**/*.{h,hpp} decomp/**/*.{h,hpp}
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/seekyct/spm-docker:v3
+    container: ghcr.io/seekyct/spm-docker:v4
     strategy:
       fail-fast: false
       matrix:

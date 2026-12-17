@@ -17,22 +17,22 @@ CPP_WRAPPER(spm::swdrv)
 
 typedef struct
 {
-/* 0x00 */ char mapName[8];
-/* 0x08 */ u32 coinFlags[16];
+    char mapName[8]; ///< [0x0]
+    u32 coinFlags[16]; ///< [0x8]
 } SwCoinEntry;
 SIZE_ASSERT(SwCoinEntry, 0x48)
 
 typedef struct
 {
-/* 0x0 */ const char * mapName;
-/* 0x4 */ s32 num;
+    const char * mapName; ///< [0x0]
+    s32 num; ///< [0x4]
 } AssignTblEntry;
 SIZE_ASSERT(AssignTblEntry, 0x8)
 
 typedef struct
 {
-/* 0x0 */ s32 coinId;
-/* 0x4 */ s32 gameCoinId;
+    s32 coinId; ///< [0x0]
+    s32 gameCoinId; ///< [0x4]
 } SwWork;
 SIZE_ASSERT(SwWork, 0x8)
 

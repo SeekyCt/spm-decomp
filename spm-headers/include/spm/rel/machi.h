@@ -7,11 +7,11 @@ CPP_WRAPPER(spm::machi)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0x4 - 0x0];
-/* 0x04 */ const char * name;
-/* 0x08 */ u8 unknown_0x8[0x24 - 0x8];
-/* 0x24 */ const char * destMapName;
-/* 0x28 */ const char * destDoorName;
+    u8 unknown_0x0[0x4 - 0x0]; ///< [0x0]
+    const char * name; ///< [0x4]
+    u8 unknown_0x8[0x24 - 0x8]; ///< [0x8]
+    const char * destMapName; ///< [0x24]
+    const char * destDoorName; ///< [0x28]
 } ElvDesc;
 SIZE_ASSERT(ElvDesc, 0x2c)
 

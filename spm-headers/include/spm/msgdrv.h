@@ -15,33 +15,33 @@ USING(spm::memory::SmartAllocation)
 USING(spm::windowdrv::WindowEntry)
 USING(wii::dvd::DVDFileInfo)
 
-typedef void (MsgSpeakerFunc)(s32 state, SmartAllocation * speakerSp);
+typedef void(MsgSpeakerFunc)(s32 state, SmartAllocation * speakerSp);
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x00[0x04 - 0x00];
-/* 0x04 */ s16 unknown_0x04;
-/* 0x06 */ u8 unknown_0x06[0x18 - 0x06];
+    u8 unknown_0x00[0x04 - 0x00]; ///< [0x0]
+    s16 unknown_0x04; ///< [0x4]
+    u8 unknown_0x06[0x18 - 0x06]; ///< [0x6]
 } MsgCell;
 SIZE_ASSERT(MsgCell, 0x18)
 
 typedef struct
 {
-/* 0x0000 */ const char * msgName;
-/* 0x0004 */ u32 flags;
-/* 0x0008 */ u8 unknown_0x8[0x10 - 0x8];
-/* 0x0010 */ s32 unknown_0x10;
-/* 0x0014 */ u8 unknown_0x14[0x18 - 0x14];
-/* 0x0018 */ s64 openTime; // when the window was opened
-/* 0x0020 */ u8 unknown_0x20[0x30 - 0x20];
-/* 0x0030 */ s64 messageStartTime; // last time text was added
-/* 0x0038 */ s32 cellCount;
-/* 0x003C */ MsgCell cells[2560];
-/* 0xF03C */ u8 unknown_0x3c[0xf1fc - 0xf03c];
-/* 0xF1FC */ MsgSpeakerFunc * mainFunc; // Called multiple times in msgMain with different states
-/* 0xF200 */ u8 unknown_0xf200[0xf204 - 0xf200];
-/* 0xF204 */ char npcName[32];
-/* 0xF224 */ u8 unknown_0xf224[0xf228 - 0xf224];
+    const char * msgName; ///< [0x0]
+    u32 flags; ///< [0x4]
+    u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
+    s32 unknown_0x10; ///< [0x10]
+    u8 unknown_0x14[0x18 - 0x14]; ///< [0x14]
+    s64 openTime;  ///< [0x18] when the window was opened
+    u8 unknown_0x20[0x30 - 0x20]; ///< [0x20]
+    s64 messageStartTime;  ///< [0x30] last time text was added
+    s32 cellCount; ///< [0x38]
+    MsgCell cells[2560]; ///< [0x3C]
+    u8 unknown_0x3c[0xf1fc - 0xf03c]; ///< [0xF03C]
+    MsgSpeakerFunc * mainFunc; ///< [0xF1FC] Called multiple times in msgMain with different states
+    u8 unknown_0xf200[0xf204 - 0xf200]; ///< [0xF200]
+    char npcName[32]; ///< [0xF204]
+    u8 unknown_0xf224[0xf228 - 0xf224]; ///< [0xF224]
     /*
         0 normal
         1 typewriter (used in opening cutscene)
@@ -49,31 +49,31 @@ typedef struct
         3 Francis dating
         4-15 duplicates of normal
     */
-/* 0xF228 */ s32 talkSfxGroup;
-/* 0xF22C */ u8 talkVolume;
-/* 0xF22D */ u8 unknown_0xf22d[0xf24b - 0xf22d];
-/* 0xF24C */ WindowEntry * window;
-/* 0xF250 */ s32 talkPoseTime; // frames remaining to be in the talking animation
-/* 0xF254 */ s32 isInTalkPose; // 1 if in talking animation, 0 otherwise
+    s32 talkSfxGroup; ///< [0xF228]
+    u8 talkVolume; ///< [0xF22C]
+    u8 unknown_0xf22d[0xf24b - 0xf22d]; ///< [0xF22D]
+    WindowEntry * window; ///< [0xF24C]
+    s32 talkPoseTime; ///< [0xF250] frames remaining to be in the talking animation
+    s32 isInTalkPose; ///< [0xF254] 1 if in talking animation, 0 otherwise
 } MsgSpeaker;
 SIZE_ASSERT(MsgSpeaker, 0xf258)
 
 typedef struct
 {
-/* 0x0 */ u32 size;
-/* 0x4 */ const char * contents;
-/* 0x8 */ s32 messageCount;
-/* 0xC */ SmartAllocation *messages;
+    u32 size; ///< [0x0]
+    const char * contents; ///< [0x4]
+    s32 messageCount; ///< [0x8]
+    SmartAllocation * messages; ///< [0xC]
 } MsgFile;
 SIZE_ASSERT(MsgFile, 0x10)
 
 typedef struct
 {
-/* 0x00 */ MsgFile files[9]; // 0 is global.txt
-/* 0x90 */ s32 hoshi_2AnimPoseId;
-/* 0x94 */ bool discReadFinished;
-/* 0x95 */ bool parseFinished;
-/* 0x96 */ u8 unknown_0x96[0x98 - 0x96];
+    MsgFile files[9]; ///< [0x0] 0 is global.txt
+    s32 hoshi_2AnimPoseId; ///< [0x90]
+    bool discReadFinished; ///< [0x94]
+    bool parseFinished; ///< [0x95]
+    u8 unknown_0x96[0x98 - 0x96]; ///< [0x96]
 } MsgWork;
 SIZE_ASSERT(MsgWork, 0x98)
 
@@ -82,15 +82,15 @@ DECOMP_STATIC(MsgWork msgdrv_work)
 
 typedef struct
 {
-/* 0x0 */ const char *nameOffset;
-/* 0x4 */ const char *contentsOffset;
+    const char * nameOffset; ///< [0x0]
+    const char * contentsOffset; ///< [0x4]
 } MsgEntry;
 SIZE_ASSERT(MsgEntry, 0x8)
 
 typedef struct
 {
-/* 0x0 */ const char * name;
-/* 0x4 */ s32 iconId;
+    const char * name; ///< [0x0]
+    s32 iconId; ///< [0x4]
 } IconNameIdDef;
 SIZE_ASSERT(IconNameIdDef, 0x8)
 
@@ -98,26 +98,30 @@ DECOMP_STATIC(IconNameIdDef msgdrv_msgIcon[24])
 
 typedef struct
 {
-/* 0x0 */ const char * name1;
-/* 0x4 */ const char * name2;
-/* 0x8 */ const char * name3;
-/* 0xC */ const char * name4;
+    const char * name1; ///< [0x0]
+    const char * name2; ///< [0x4]
+    const char * name3; ///< [0x8]
+    const char * name4; ///< [0xC]
 } MsgTalkSfxGroup;
 SIZE_ASSERT(MsgTalkSfxGroup, 0x10)
 
-DECOMP_STATIC(MsgTalkSfxGroup * msgdrv_talkSfxGroups[14]) // index MsgSpeaker.talkSfxGroup
-DECOMP_STATIC(const char * msgdrv_skipSfx[16]) //  index MsgSpeaker.talkSfxGroup
+// index MsgSpeaker.talkSfxGroup
+DECOMP_STATIC(MsgTalkSfxGroup * msgdrv_talkSfxGroups[14])
+//  index MsgSpeaker.talkSfxGroup
+DECOMP_STATIC(const char * msgdrv_skipSfx[16])
 
 typedef struct
 {
-/* 0x0 */ const char * openName;
-/* 0x4 */ const char * closeName;
+    const char * openName; ///< [0x0]
+    const char * closeName; ///< [0x4]
 } MsgOpenCloseSfxGroup;
 SIZE_ASSERT(MsgOpenCloseSfxGroup, 0x8)
-DECOMP_STATIC(MsgOpenCloseSfxGroup msgdrv_openCloseSfxGroups[32]) // index WindowEntry.type
+// index WindowEntry.type
+DECOMP_STATIC(MsgOpenCloseSfxGroup msgdrv_openCloseSfxGroups[32])
 
 // "msg/XX"
-DECOMP_STATIC(const char * msgdrv_language_dir[8]) // index gp->language
+// index gp->language
+DECOMP_STATIC(const char * msgdrv_language_dir[8])
 
 /*
     Closes file and sets discReadFinished

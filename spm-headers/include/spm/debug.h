@@ -6,7 +6,7 @@ CPP_WRAPPER(spm::debug)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0x1c - 0x0];
+    u8 unknown_0x0[0x1c - 0x0]; ///< [0x0]
 } DebugWork;
 SIZE_ASSERT(DebugWork, 0x1c)
 

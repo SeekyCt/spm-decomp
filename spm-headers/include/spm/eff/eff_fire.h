@@ -2,8 +2,8 @@
 
 #include <common.h>
 #include <spm/effdrv.h>
-#include <wii/mtx.h>
 #include <wii/gx.h>
+#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::eff_fire)
 
@@ -15,11 +15,11 @@ USING(wii::gx::GXColor)
 
 typedef struct
 {
-/* 0x00 */ s32 type;
-/* 0x04 */ Vec3 pos;
-/* 0x10 */ GXColor color; // idk man it's probably an rgba field
-/* 0x14 */ s32 duration;
-/* 0x18 */ u8 unknown_0x18[0x50 - 0x18];
+    s32 type; ///< [0x0]
+    Vec3 pos; ///< [0x4]
+    GXColor color;  ///< [0x10] idk man it's probably an rgba field
+    s32 duration; ///< [0x14]
+    u8 unknown_0x18[0x50 - 0x18]; ///< [0x18]
 } EffFire;
 SIZE_ASSERT(EffFire, 0x50)
 

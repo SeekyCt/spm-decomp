@@ -16,11 +16,11 @@ USING(wii::tpl::TPLHeader)
 
 typedef struct
 {
-/* 0x00 */ TPLHeader * tpl;
-/* 0x04 */ CamEntry * cam;
-/* 0x08 */ bool linearTexFilter;
-/* 0x09 */ bool enableTplAlpha;
-/* 0x0A */ u8 unknown_0xa[0xc - 0xa];
+    TPLHeader * tpl; ///< [0x0]
+    CamEntry * cam; ///< [0x4]
+    bool linearTexFilter; ///< [0x8]
+    bool enableTplAlpha; ///< [0x9]
+    u8 unknown_0xa[0xc - 0xa]; ///< [0xA]
 } GxsubWork;
 SIZE_ASSERT(GxsubWork, 0xc)
 
@@ -41,10 +41,8 @@ void gxsubDrawQuad(f32 x, f32 y, f32 width, f32 height, GXColor colour);
 void gxsubDrawQuadMtx(Mtx34 mtx, f32 width, f32 height, GXColor colour);
 void gxsubDrawQuadGradient(f32 x, f32 y, f32 width, f32 height, GXColor startColour,
                            GXColor endColour); // requires gxsubInit_Colour
-void gxsubDrawLineSquare(f32 x, f32 y, f32 width, f32 height, u32 thickness,
-                         GXColor colour);
-void gxsubDrawLineSquareMtx(Mtx34 mtx, f32 width, f32 height, u32 thickness,
-                            GXColor colour);
+void gxsubDrawLineSquare(f32 x, f32 y, f32 width, f32 height, u32 thickness, GXColor colour);
+void gxsubDrawLineSquareMtx(Mtx34 mtx, f32 width, f32 height, u32 thickness, GXColor colour);
 void gxsubDrawDottedLine(Mtx34 mtx, f32 width, f32 height, u32 thickness,
                          GXColor colour); // requires no init
 void gxsubDrawLine(Vec3 * start, Vec3 * end, u32 thickness, GXColor colour);

@@ -76,126 +76,126 @@ USING(spm::evtmgr::EvtVar)
 */
 enum EvtOpcode
 {
-/* 0x00 */ EVT_OPC_NEXT,
-/* 0x01 */ EVT_OPC_END_SCRIPT,
-/* 0x02 */ EVT_OPC_END_EVT,
-/* 0x03 */ EVT_OPC_LBL,
-/* 0x04 */ EVT_OPC_GOTO,
-/* 0x05 */ EVT_OPC_DO,
-/* 0x06 */ EVT_OPC_WHILE,
-/* 0x07 */ EVT_OPC_DO_BREAK,
-/* 0x08 */ EVT_OPC_DO_CONTINUE,
-/* 0x09 */ EVT_OPC_WAIT_FRM,
-/* 0x0A */ EVT_OPC_WAIT_MSEC,
-/* 0x0B */ EVT_OPC_HALT,
-/* 0x0C */ EVT_OPC_IF_STR_EQUAL,
-/* 0x0D */ EVT_OPC_IF_STR_NOT_EQUAL,
-/* 0x0E */ EVT_OPC_IF_STR_SMALL,
-/* 0x0F */ EVT_OPC_IF_STR_LARGE,
-/* 0x10 */ EVT_OPC_IF_STR_SMALL_EQUAL,
-/* 0x11 */ EVT_OPC_IF_STR_LARGE_EQUAL,
-/* 0x12 */ EVT_OPC_IFF_EQUAL,
-/* 0x13 */ EVT_OPC_IFF_NOT_EQUAL,
-/* 0x14 */ EVT_OPC_IFF_SMALL,
-/* 0x15 */ EVT_OPC_IFF_LARGE,
-/* 0x16 */ EVT_OPC_IFF_SMALL_EQUAL,
-/* 0x17 */ EVT_OPC_IFF_LARGE_EQUAL,
-/* 0x18 */ EVT_OPC_IF_EQUAL,
-/* 0x19 */ EVT_OPC_IF_NOT_EQUAL,
-/* 0x1A */ EVT_OPC_IF_SMALL,
-/* 0x1B */ EVT_OPC_IF_LARGE,
-/* 0x1C */ EVT_OPC_IF_SMALL_EQUAL,
-/* 0x1D */ EVT_OPC_IF_LARGE_EQUAL,
-/* 0x1E */ EVT_OPC_IF_FLAG,
-/* 0x1F */ EVT_OPC_IF_NOT_FLAG,
-/* 0x20 */ EVT_OPC_ELSE,
-/* 0x21 */ EVT_OPC_END_IF,
-/* 0x22 */ EVT_OPC_SWITCH,
-/* 0x23 */ EVT_OPC_SWITCHI,
-/* 0x24 */ EVT_OPC_CASE_EQUAL,
-/* 0x25 */ EVT_OPC_CASE_NOT_EQUAL,
-/* 0x26 */ EVT_OPC_CASE_SMALL,
-/* 0x27 */ EVT_OPC_CASE_LARGE,
-/* 0x28 */ EVT_OPC_CASE_SMALL_EQUAL,
-/* 0x29 */ EVT_OPC_CASE_LARGE_EQUAL,
-/* 0x2A */ EVT_OPC_CASE_ETC,
-/* 0x2B */ EVT_OPC_CASE_OR,
-/* 0x2C */ EVT_OPC_CASE_AND,
-/* 0x2D */ EVT_OPC_CASE_FLAG,
-/* 0x2E */ EVT_OPC_CASE_END,
-/* 0x2F */ EVT_OPC_CASE_BETWEEN,
-/* 0x30 */ EVT_OPC_SWITCH_BREAK,
-/* 0x31 */ EVT_OPC_END_SWITCH,
-/* 0x32 */ EVT_OPC_SET,
-/* 0x33 */ EVT_OPC_SETI,
-/* 0x34 */ EVT_OPC_SETF,
-/* 0x35 */ EVT_OPC_ADD,
-/* 0x36 */ EVT_OPC_SUB,
-/* 0x37 */ EVT_OPC_MUL,
-/* 0x38 */ EVT_OPC_DIV,
-/* 0x39 */ EVT_OPC_MOD,
-/* 0x3A */ EVT_OPC_ADDF,
-/* 0x3B */ EVT_OPC_SUBF,
-/* 0x3C */ EVT_OPC_MULF,
-/* 0x3D */ EVT_OPC_DIVF,
-/* 0x3E */ EVT_OPC_SET_READ,
-/* 0x3F */ EVT_OPC_READ,
-/* 0x40 */ EVT_OPC_READ2,
-/* 0x41 */ EVT_OPC_READ3,
-/* 0x42 */ EVT_OPC_READ4,
-/* 0x43 */ EVT_OPC_READ_N,
-/* 0x44 */ EVT_OPC_SET_READF,
-/* 0x45 */ EVT_OPC_READF,
-/* 0x46 */ EVT_OPC_READF2,
-/* 0x47 */ EVT_OPC_READF3,
-/* 0x48 */ EVT_OPC_READF4,
-/* 0x49 */ EVT_OPC_READF_N,
-/* 0x4A */ EVT_OPC_CLAMP_INT,
-/* 0x4B */ EVT_OPC_SET_USER_WRK,
-/* 0x4C */ EVT_OPC_SET_USER_FLG,
-/* 0x4D */ EVT_OPC_ALLOC_USER_WRK,
-/* 0x4E */ EVT_OPC_AND,
-/* 0x4F */ EVT_OPC_ANDI,
-/* 0x50 */ EVT_OPC_OR,
-/* 0x51 */ EVT_OPC_ORI,
-/* 0x52 */ EVT_OPC_SET_FRAME_FROM_MSEC,
-/* 0x53 */ EVT_OPC_SET_MSEC_FROM_FRAME,
-/* 0x54 */ EVT_OPC_SET_RAM,
-/* 0x55 */ EVT_OPC_SET_RAMF,
-/* 0x56 */ EVT_OPC_GET_RAM,
-/* 0x57 */ EVT_OPC_GET_RAMF,
-/* 0x58 */ EVT_OPC_SETR,
-/* 0x59 */ EVT_OPC_SETRF,
-/* 0x5A */ EVT_OPC_GETR,
-/* 0x5B */ EVT_OPC_GETRF,
-/* 0x5C */ EVT_OPC_USER_FUNC,
-/* 0x5D */ EVT_OPC_RUN_EVT,
-/* 0x5E */ EVT_OPC_RUN_EVT_ID,
-/* 0x5F */ EVT_OPC_RUN_CHILD_EVT,
-/* 0x60 */ EVT_OPC_DELETE_EVT,
-/* 0x61 */ EVT_OPC_RESTART_EVT,
-/* 0x62 */ EVT_OPC_SET_PRI,
-/* 0x63 */ EVT_OPC_SET_SPD,
-/* 0x64 */ EVT_OPC_SET_TYPE,
-/* 0x65 */ EVT_OPC_STOP_ALL,
-/* 0x66 */ EVT_OPC_START_ALL,
-/* 0x67 */ EVT_OPC_STOP_OTHER,
-/* 0x68 */ EVT_OPC_START_OTHER,
-/* 0x69 */ EVT_OPC_STOP_ID,
-/* 0x6A */ EVT_OPC_START_ID,
-/* 0x6B */ EVT_OPC_CHK_EVT,
-/* 0x6C */ EVT_OPC_INLINE_EVT,
-/* 0x6D */ EVT_OPC_INLINE_EVT_ID,
-/* 0x6E */ EVT_OPC_END_INLINE,
-/* 0x6F */ EVT_OPC_BROTHER_EVT,
-/* 0x70 */ EVT_OPC_BROTHER_EVT_ID,
-/* 0x71 */ EVT_OPC_END_BROTHER,
-/* 0x72 */ EVT_OPC_DEBUG_PUT_MSG,
-/* 0x73 */ EVT_OPC_DEBUG_MSG_CLEAR,
-/* 0x74 */ EVT_OPC_DEBUG_PUT_REG,
-/* 0x75 */ EVT_OPC_DEBUG_NAME,
-/* 0x76 */ EVT_OPC_DEBUG_REM,
-/* 0x77 */ EVT_OPC_DEBUG_BP
+    EVT_OPC_NEXT                = 0,   ///< [0x00]
+    EVT_OPC_END_SCRIPT          = 1,   ///< [0x01]
+    EVT_OPC_END_EVT             = 2,   ///< [0x02]
+    EVT_OPC_LBL                 = 3,   ///< [0x03]
+    EVT_OPC_GOTO                = 4,   ///< [0x04]
+    EVT_OPC_DO                  = 5,   ///< [0x05]
+    EVT_OPC_WHILE               = 6,   ///< [0x06]
+    EVT_OPC_DO_BREAK            = 7,   ///< [0x07]
+    EVT_OPC_DO_CONTINUE         = 8,   ///< [0x08]
+    EVT_OPC_WAIT_FRM            = 9,   ///< [0x09]
+    EVT_OPC_WAIT_MSEC           = 10,  ///< [0x0A]
+    EVT_OPC_HALT                = 11,  ///< [0x0B]
+    EVT_OPC_IF_STR_EQUAL        = 12,  ///< [0x0C]
+    EVT_OPC_IF_STR_NOT_EQUAL    = 13,  ///< [0x0D]
+    EVT_OPC_IF_STR_SMALL        = 14,  ///< [0x0E]
+    EVT_OPC_IF_STR_LARGE        = 15,  ///< [0x0F]
+    EVT_OPC_IF_STR_SMALL_EQUAL  = 16,  ///< [0x10]
+    EVT_OPC_IF_STR_LARGE_EQUAL  = 17,  ///< [0x11]
+    EVT_OPC_IFF_EQUAL           = 18,  ///< [0x12]
+    EVT_OPC_IFF_NOT_EQUAL       = 19,  ///< [0x13]
+    EVT_OPC_IFF_SMALL           = 20,  ///< [0x14]
+    EVT_OPC_IFF_LARGE           = 21,  ///< [0x15]
+    EVT_OPC_IFF_SMALL_EQUAL     = 22,  ///< [0x16]
+    EVT_OPC_IFF_LARGE_EQUAL     = 23,  ///< [0x17]
+    EVT_OPC_IF_EQUAL            = 24,  ///< [0x18]
+    EVT_OPC_IF_NOT_EQUAL        = 25,  ///< [0x19]
+    EVT_OPC_IF_SMALL            = 26,  ///< [0x1A]
+    EVT_OPC_IF_LARGE            = 27,  ///< [0x1B]
+    EVT_OPC_IF_SMALL_EQUAL      = 28,  ///< [0x1C]
+    EVT_OPC_IF_LARGE_EQUAL      = 29,  ///< [0x1D]
+    EVT_OPC_IF_FLAG             = 30,  ///< [0x1E]
+    EVT_OPC_IF_NOT_FLAG         = 31,  ///< [0x1F]
+    EVT_OPC_ELSE                = 32,  ///< [0x20]
+    EVT_OPC_END_IF              = 33,  ///< [0x21]
+    EVT_OPC_SWITCH              = 34,  ///< [0x22]
+    EVT_OPC_SWITCHI             = 35,  ///< [0x23]
+    EVT_OPC_CASE_EQUAL          = 36,  ///< [0x24]
+    EVT_OPC_CASE_NOT_EQUAL      = 37,  ///< [0x25]
+    EVT_OPC_CASE_SMALL          = 38,  ///< [0x26]
+    EVT_OPC_CASE_LARGE          = 39,  ///< [0x27]
+    EVT_OPC_CASE_SMALL_EQUAL    = 40,  ///< [0x28]
+    EVT_OPC_CASE_LARGE_EQUAL    = 41,  ///< [0x29]
+    EVT_OPC_CASE_ETC            = 42,  ///< [0x2A]
+    EVT_OPC_CASE_OR             = 43,  ///< [0x2B]
+    EVT_OPC_CASE_AND            = 44,  ///< [0x2C]
+    EVT_OPC_CASE_FLAG           = 45,  ///< [0x2D]
+    EVT_OPC_CASE_END            = 46,  ///< [0x2E]
+    EVT_OPC_CASE_BETWEEN        = 47,  ///< [0x2F]
+    EVT_OPC_SWITCH_BREAK        = 48,  ///< [0x30]
+    EVT_OPC_END_SWITCH          = 49,  ///< [0x31]
+    EVT_OPC_SET                 = 50,  ///< [0x32]
+    EVT_OPC_SETI                = 51,  ///< [0x33]
+    EVT_OPC_SETF                = 52,  ///< [0x34]
+    EVT_OPC_ADD                 = 53,  ///< [0x35]
+    EVT_OPC_SUB                 = 54,  ///< [0x36]
+    EVT_OPC_MUL                 = 55,  ///< [0x37]
+    EVT_OPC_DIV                 = 56,  ///< [0x38]
+    EVT_OPC_MOD                 = 57,  ///< [0x39]
+    EVT_OPC_ADDF                = 58,  ///< [0x3A]
+    EVT_OPC_SUBF                = 59,  ///< [0x3B]
+    EVT_OPC_MULF                = 60,  ///< [0x3C]
+    EVT_OPC_DIVF                = 61,  ///< [0x3D]
+    EVT_OPC_SET_READ            = 62,  ///< [0x3E]
+    EVT_OPC_READ                = 63,  ///< [0x3F]
+    EVT_OPC_READ2               = 64,  ///< [0x40]
+    EVT_OPC_READ3               = 65,  ///< [0x41]
+    EVT_OPC_READ4               = 66,  ///< [0x42]
+    EVT_OPC_READ_N              = 67,  ///< [0x43]
+    EVT_OPC_SET_READF           = 68,  ///< [0x44]
+    EVT_OPC_READF               = 69,  ///< [0x45]
+    EVT_OPC_READF2              = 70,  ///< [0x46]
+    EVT_OPC_READF3              = 71,  ///< [0x47]
+    EVT_OPC_READF4              = 72,  ///< [0x48]
+    EVT_OPC_READF_N             = 73,  ///< [0x49]
+    EVT_OPC_CLAMP_INT           = 74,  ///< [0x4A]
+    EVT_OPC_SET_USER_WRK        = 75,  ///< [0x4B]
+    EVT_OPC_SET_USER_FLG        = 76,  ///< [0x4C]
+    EVT_OPC_ALLOC_USER_WRK      = 77,  ///< [0x4D]
+    EVT_OPC_AND                 = 78,  ///< [0x4E]
+    EVT_OPC_ANDI                = 79,  ///< [0x4F]
+    EVT_OPC_OR                  = 80,  ///< [0x50]
+    EVT_OPC_ORI                 = 81,  ///< [0x51]
+    EVT_OPC_SET_FRAME_FROM_MSEC = 82,  ///< [0x52]
+    EVT_OPC_SET_MSEC_FROM_FRAME = 83,  ///< [0x53]
+    EVT_OPC_SET_RAM             = 84,  ///< [0x54]
+    EVT_OPC_SET_RAMF            = 85,  ///< [0x55]
+    EVT_OPC_GET_RAM             = 86,  ///< [0x56]
+    EVT_OPC_GET_RAMF            = 87,  ///< [0x57]
+    EVT_OPC_SETR                = 88,  ///< [0x58]
+    EVT_OPC_SETRF               = 89,  ///< [0x59]
+    EVT_OPC_GETR                = 90,  ///< [0x5A]
+    EVT_OPC_GETRF               = 91,  ///< [0x5B]
+    EVT_OPC_USER_FUNC           = 92,  ///< [0x5C]
+    EVT_OPC_RUN_EVT             = 93,  ///< [0x5D]
+    EVT_OPC_RUN_EVT_ID          = 94,  ///< [0x5E]
+    EVT_OPC_RUN_CHILD_EVT       = 95,  ///< [0x5F]
+    EVT_OPC_DELETE_EVT          = 96,  ///< [0x60]
+    EVT_OPC_RESTART_EVT         = 97,  ///< [0x61]
+    EVT_OPC_SET_PRI             = 98,  ///< [0x62]
+    EVT_OPC_SET_SPD             = 99,  ///< [0x63]
+    EVT_OPC_SET_TYPE            = 100, ///< [0x64]
+    EVT_OPC_STOP_ALL            = 101, ///< [0x65]
+    EVT_OPC_START_ALL           = 102, ///< [0x66]
+    EVT_OPC_STOP_OTHER          = 103, ///< [0x67]
+    EVT_OPC_START_OTHER         = 104, ///< [0x68]
+    EVT_OPC_STOP_ID             = 105, ///< [0x69]
+    EVT_OPC_START_ID            = 106, ///< [0x6A]
+    EVT_OPC_CHK_EVT             = 107, ///< [0x6B]
+    EVT_OPC_INLINE_EVT          = 108, ///< [0x6C]
+    EVT_OPC_INLINE_EVT_ID       = 109, ///< [0x6D]
+    EVT_OPC_END_INLINE          = 110, ///< [0x6E]
+    EVT_OPC_BROTHER_EVT         = 111, ///< [0x6F]
+    EVT_OPC_BROTHER_EVT_ID      = 112, ///< [0x70]
+    EVT_OPC_END_BROTHER         = 113, ///< [0x71]
+    EVT_OPC_DEBUG_PUT_MSG       = 114, ///< [0x72]
+    EVT_OPC_DEBUG_MSG_CLEAR     = 115, ///< [0x73]
+    EVT_OPC_DEBUG_PUT_REG       = 116, ///< [0x74]
+    EVT_OPC_DEBUG_NAME          = 117, ///< [0x75]
+    EVT_OPC_DEBUG_REM           = 118, ///< [0x76]
+    EVT_OPC_DEBUG_BP            = 119  ///< [0x77]
 };
 
 // Script instruction functions
@@ -212,9 +212,9 @@ s32 evt_halt(EvtEntry * entry);
 s32 evt_if_str_equal(EvtEntry * entry);
 s32 evt_if_str_not_equal(EvtEntry * entry);
 s32 evt_if_str_small(EvtEntry * entry);
-s32 evt_if_str_large(EvtEntry * entry); 
+s32 evt_if_str_large(EvtEntry * entry);
 s32 evt_if_str_small_equal(EvtEntry * entry);
-s32 evt_if_str_large_equal(EvtEntry * entry); 
+s32 evt_if_str_large_equal(EvtEntry * entry);
 s32 evt_iff_equal(EvtEntry * entry);
 s32 evt_iff_not_equal(EvtEntry * entry);
 s32 evt_iff_small(EvtEntry * entry);

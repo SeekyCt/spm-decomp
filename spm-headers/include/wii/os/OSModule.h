@@ -4,7 +4,7 @@
 
 CPP_WRAPPER(wii::os)
 
-typedef void (RelExportFunc)();
+typedef void(RelExportFunc)();
 
 typedef struct
 {

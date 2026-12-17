@@ -1,8 +1,8 @@
 #pragma once
 
 #include <common.h>
-#include <nw4r/snd.hpp>
 #include <wii/mtx.h>
+#include <nw4r/snd.hpp>
 
 // TODO: C++
 
@@ -11,12 +11,14 @@ CPP_WRAPPER(spm::spmario_snd)
 USING(nw4r::snd::Snd_BasicSound)
 USING(wii::mtx::Vec3)
 
-typedef struct Snd_SoundHandle {
+typedef struct Snd_SoundHandle
+{
     Snd_BasicSound * mSound;
 } Snd_SoundHandle;
 SIZE_ASSERT(Snd_SoundHandle, 0x4)
 
-typedef struct {
+typedef struct
+{
     const char * name;
     short brsarIdx; /* file param 4 */
     short brsarIdx3d; /* file param 5 */
@@ -32,7 +34,8 @@ typedef struct {
 } SfxEntry;
 SIZE_ASSERT(SfxEntry, 0x14)
 
-typedef struct {
+typedef struct
+{
     const char * name;
     short brsarIdx; /* file param 6 */
     u16 fileParam1; /* file param 1 */
@@ -43,7 +46,8 @@ typedef struct {
 } BgmEntry;
 SIZE_ASSERT(BgmEntry, 0xc)
 
-typedef struct {
+typedef struct
+{
     BgmEntry * bgmEntry;
     Snd_SoundHandle soundHandle;
     u8 field2_0x8;
@@ -58,12 +62,13 @@ typedef struct {
 } BgmPlayer;
 SIZE_ASSERT(BgmPlayer, 0x28)
 
-typedef struct {
-/* 0x00 */ u8 unknown_0x00[0x60 - 0x00];
-/* 0x60 */ s16 bgmCount;
-/* 0x62 */ s16 sfxCount;
-/* 0x64 */ s16 envCount;
-/* 0x66 */ u8 unknown_0x66[0x70 - 0x66];
+typedef struct
+{
+    u8 unknown_0x00[0x60 - 0x00]; ///< [0x0]
+    s16 bgmCount; ///< [0x60]
+    s16 sfxCount; ///< [0x62]
+    s16 envCount; ///< [0x64]
+    u8 unknown_0x66[0x70 - 0x66]; ///< [0x66]
 } SpsndWork;
 SIZE_ASSERT(SpsndWork, 0x70)
 
@@ -101,7 +106,8 @@ void spsndSFXOn(const char * name);
 void spsndSFXOnVol(const char * name, u8 volume);
 UNKNOWN_FUNCTION(spsndSFXOn_UnkEffect)
 u32 _spsndSFXOn(const char * name, Vec3 * position, u32 param_3);
-s32 spsndSFXOn_3D(const char * name, Vec3 * position); // Thunks to _spsndSFXOn, technically void on its own
+s32 spsndSFXOn_3D(const char * name,
+                  Vec3 * position); // Thunks to _spsndSFXOn, technically void on its own
 void spsndSFXOff(s32 player);
 void func_8023b38c(u32 param_1, u32 param_2);
 void spsndSetSfxPlayerPos(u32 player, Vec3 * position);

@@ -12,37 +12,37 @@ USING(wii::os::OSThreadQueue)
 typedef enum
 {
     DVD_RESULT_COVER_CLOSED = -4,
-    DVD_RESULT_CANCELED = -3,
-    DVD_RESULT_M2 = -2,
-    DVD_RESULT_FATAL_ERROR = -1,
-    DVD_RESULT_OK = 0
+    DVD_RESULT_CANCELED     = -3,
+    DVD_RESULT_M2           = -2,
+    DVD_RESULT_FATAL_ERROR  = -1,
+    DVD_RESULT_OK           = 0
 } DVDResult;
 
 struct _DVDCommandBlock;
-typedef void (DVDCBCallback)(s32 code, struct _DVDCommandBlock * block);
+typedef void(DVDCBCallback)(s32 code, struct _DVDCommandBlock * block);
 
 typedef struct _DVDCommandBlock
 {
-/* 0x00 */ u8 unknown_0x0[0x8 - 0x0];
-/* 0x08 */ s32 command;
-/* 0x0C */ s32 state;
-/* 0x10 */ u32 offset;
-/* 0x14 */ u8 unknown_0x14[0x28 - 0x14];
-/* 0x28 */ DVDCBCallback * callback;
-/* 0x2C */ void * userData;
+    u8 unknown_0x0[0x8 - 0x0]; ///< [0x0]
+    s32 command; ///< [0x8]
+    s32 state; ///< [0xC]
+    u32 offset; ///< [0x10]
+    u8 unknown_0x14[0x28 - 0x14]; ///< [0x14]
+    DVDCBCallback * callback; ///< [0x28]
+    void * userData; ///< [0x2C]
 } DVDCommandBlock;
 SIZE_ASSERT(DVDCommandBlock, 0x30)
 
 typedef struct _DVDFileInfo
 {
-/* 0x00 */ DVDCommandBlock commandBlock;
-/* 0x30 */ u32 startAddr;
-/* 0x34 */ u32 length;
-/* 0x38 */ u8 unknown_0x38[0x3c - 0x38];
+    DVDCommandBlock commandBlock; ///< [0x0]
+    u32 startAddr; ///< [0x30]
+    u32 length; ///< [0x34]
+    u8 unknown_0x38[0x3c - 0x38]; ///< [0x38]
 } DVDFileInfo;
 SIZE_ASSERT(DVDFileInfo, 0x3c)
 
-typedef void (DVDFICallback)(s32 code, struct _DVDFileInfo * fileInfo);
+typedef void(DVDFICallback)(s32 code, struct _DVDFileInfo * fileInfo);
 
 typedef struct
 {
@@ -89,7 +89,6 @@ DECOMP_STATIC(char * FstStringStart)
 DECOMP_STATIC(FstEntry * FstStart)
 DECOMP_STATIC(u32 PauseFlag)
 DECOMP_STATIC(u32 executing)
-
 
 UNKNOWN_FUNCTION(__DVDFSInit)
 s32 DVDConvertPathToEntrynum(const char * path);

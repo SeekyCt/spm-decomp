@@ -12,27 +12,27 @@ USING(wii::mtx::Mtx34)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x00[0x40 - 0x00];
+    u8 unknown_0x00[0x40 - 0x00]; ///< [0x0]
 } EffdataHeader;
 SIZE_ASSERT(EffdataHeader, 0x40)
 
 typedef struct
 {
-/* 0x000 */ FileEntry * activeTplFile;
-/* 0x004 */ FileEntry * activeDatFile;
-/* 0x008 */ void * datBody;
-/* 0x00C */ FileEntry * effdataTplFile;
-/* 0x010 */ FileEntry * effdataDatFile;
-/* 0x014 */ u8 unknown_0x014[0x78 - 0x14];
-/* 0x078 */ f32 dispBoundaryOriginX;
-/* 0x07C */ f32 dispBoundaryOriginZ;
-/* 0x080 */ f32 dispBoundaryWidthX;
-/* 0x084 */ f32 dispBoundaryWidthZ;
-/* 0x088 */ u8 unknown_0x088[0xe0 - 0x88];
-/* 0x0E0 */ bool overrideEffColor;
-/* 0x0E1 */ GXColor overrideEffColMask1;
-/* 0x0E5 */ GXColor overrideEffColMask2;
-/* 0x0E9 */ u8 unknown_0x0e9[0x100 - 0xe9];
+    FileEntry * activeTplFile; ///< [0x0]
+    FileEntry * activeDatFile; ///< [0x4]
+    void * datBody; ///< [0x8]
+    FileEntry * effdataTplFile; ///< [0xC]
+    FileEntry * effdataDatFile; ///< [0x10]
+    u8 unknown_0x014[0x78 - 0x14]; ///< [0x14]
+    f32 dispBoundaryOriginX; ///< [0x78]
+    f32 dispBoundaryOriginZ; ///< [0x7C]
+    f32 dispBoundaryWidthX; ///< [0x80]
+    f32 dispBoundaryWidthZ; ///< [0x84]
+    u8 unknown_0x088[0xe0 - 0x88]; ///< [0x88]
+    bool overrideEffColor; ///< [0xE0]
+    GXColor overrideEffColMask1; ///< [0xE1]
+    GXColor overrideEffColMask2; ///< [0xE5]
+    u8 unknown_0x0e9[0x100 - 0xe9]; ///< [0xE9]
 } EffSubWork;
 SIZE_ASSERT(EffSubWork, 0x100)
 

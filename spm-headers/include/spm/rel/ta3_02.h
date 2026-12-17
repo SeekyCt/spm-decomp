@@ -1,8 +1,8 @@
 #pragma once
 
 #include <common.h>
-#include <spm/evtmgr.h>
 #include <evt_cmd.h>
+#include <spm/evtmgr.h>
 
 CPP_WRAPPER(spm::ta3_02)
 

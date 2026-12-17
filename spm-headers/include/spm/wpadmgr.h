@@ -1,5 +1,5 @@
 /*
-    wpadmgr handles controller inputs & vibration 
+    wpadmgr handles controller inputs & vibration
 
     The game reads up to 16 KPADStatuses for each controller but only ever seems to use the latest
 */
@@ -24,27 +24,27 @@ USING(wii::os::OSTime)
 
 typedef struct
 {
-/* 0x0000 */ u32 flags;
-/* 0x0004 */ u32 unknown_0x4[4];
-/* 0x0014 */ u32 unknown_0x14[4];
-/* 0x0024 */ u32 unknown_0x24[4];
-/* 0x0034 */ u32 unknown_0x34[4];
-/* 0x0044 */ bool enableRumble[4]; // index controller id, controller vibrates when true
-/* 0x0048 */ bool rumblePrev[4]; // rumble enable flags from previous frame
-/* 0x004C */ Vec2 pointingPos[4]; // wii remote pointer positions
-    // controller input states, major index controller id, minor index age (latest is 0)
-/* 0x006C */ KPADStatus statuses[4][WPAD_STATUS_COUNT];
-/* 0x216C */ s32 kpadReadRet[4]; // last return from KPADRead for each controller
-/* 0x217C */ KPADStatus pastStatuses[4][60];
-/* 0x9D3C */ u32 unknown_0x9d3c[4];
-/* 0x9D4C */ s32 unknown_0x9d4c[4];
-/* 0x9D5C */ u8 unknown_0x9d5c[0x9d60 - 0x9d5c];
-/* 0x9D60 */ OSTime unknown_0x9d60[4];
-/* 0x9D80 */ f32 unknown_0x9d80[15];
-/* 0x9DBC */ f32 unkknown_0x9dbc;
-/* 0x9DC0 */ u8 unknown_0x9dc0;
-/* 0x9DC1 */ u8 unknown_0x9dc1;
-/* 0x9DC2 */ u8 unknown_0x9dc2[0x9dc8 - 0x9dc2];
+    u32 flags; ///< [0x0]
+    u32 unknown_0x4[4]; ///< [0x4]
+    u32 unknown_0x14[4]; ///< [0x14]
+    u32 unknown_0x24[4]; ///< [0x24]
+    u32 unknown_0x34[4]; ///< [0x34]
+    bool enableRumble[4];  ///< [0x44] index controller id, controller vibrates when true
+    bool rumblePrev[4];  ///< [0x48] rumble enable flags from previous frame
+    Vec2 pointingPos[4];  ///< [0x4C] wii remote pointer positions controller input states, major
+                         ///< index controller id, minor index age (latest is 0)
+    KPADStatus statuses[4][WPAD_STATUS_COUNT]; ///< [0x6C]
+    s32 kpadReadRet[4]; ///< [0x216C] last return from KPADRead for each controller
+    KPADStatus pastStatuses[4][60]; ///< [0x217C]
+    u32 unknown_0x9d3c[4]; ///< [0x9D3C]
+    s32 unknown_0x9d4c[4]; ///< [0x9D4C]
+    u8 unknown_0x9d5c[0x9d60 - 0x9d5c]; ///< [0x9D5C]
+    OSTime unknown_0x9d60[4]; ///< [0x9D60]
+    f32 unknown_0x9d80[15]; ///< [0x9D80]
+    f32 unkknown_0x9dbc; ///< [0x9DBC]
+    u8 unknown_0x9dc0; ///< [0x9DC0]
+    u8 unknown_0x9dc1; ///< [0x9DC1]
+    u8 unknown_0x9dc2[0x9dc8 - 0x9dc2]; ///< [0x9DC2]
 } WpadWork;
 SIZE_ASSERT(WpadWork, 0x9dc8)
 
@@ -95,7 +95,7 @@ void wpadRumbleOff(s32 controller);
 bool wpadGetRumbleStatus(s32 controller);
 
 /*
-    Returns a bitmask of all buttons that are down on a controller 
+    Returns a bitmask of all buttons that are down on a controller
 */
 u32 wpadGetButtonsHeld(s32 controller);
 

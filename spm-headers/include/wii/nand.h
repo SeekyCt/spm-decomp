@@ -42,27 +42,27 @@ CPP_WRAPPER(wii::nand)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0x8c - 0x0];
+    u8 unknown_0x0[0x8c - 0x0]; ///< [0x0]
 } NANDFileInfo;
 SIZE_ASSERT(NANDFileInfo, 0x8c)
 
 typedef struct
 {
-/* 0x0000 */ u32 magic;
-/* 0x0004 */ u32 flags;
-/* 0x0008 */ u16 iconSpeed;
-/* 0x000A */ u8 unknown_0xa[0x20 - 0xa];
-/* 0x0020 */ wchar16_t comment[2][32];
-/* 0x00A0 */ u8 bannerTexture[0x6000];
-/* 0x60A0 */ u8 iconTextures[8][0x1200];
+    u32 magic; ///< [0x0]
+    u32 flags; ///< [0x4]
+    u16 iconSpeed; ///< [0x8]
+    u8 unknown_0xa[0x20 - 0xa]; ///< [0xA]
+    wchar16_t comment[2][32]; ///< [0x20]
+    u8 bannerTexture[0x6000]; ///< [0xA0]
+    u8 iconTextures[8][0x1200]; ///< [0x60A0]
 } NANDBanner;
 SIZE_ASSERT(NANDBanner, 0xf0a0)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0xb8 - 0x0];
+    u8 unknown_0x0[0xb8 - 0x0]; ///< [0x0]
 #ifdef SPM_KR0
-/* 0xB0 */ u8 unknown_0xb8[0xbc - 0xb8];
+    u8 unknown_0xb8[0xbc - 0xb8]; ///< [0xB0]
 #endif
 } NANDCommandBlock;
 #ifdef SPM_KR0
@@ -71,7 +71,7 @@ SIZE_ASSERT(NANDCommandBlock, 0xbc)
 SIZE_ASSERT(NANDCommandBlock, 0xb8)
 #endif
 
-typedef void (NANDCallback)(s32 result, NANDCommandBlock * commandBlock);
+typedef void(NANDCallback)(s32 result, NANDCommandBlock * commandBlock);
 
 UNKNOWN_FUNCTION(nandCreate)
 s32 NANDCreateAsync(const char * filename, u8 permissions, u8 attributes, NANDCallback * callback,
@@ -137,7 +137,8 @@ UNKNOWN_FUNCTION(nandGetType)
 UNKNOWN_FUNCTION(NANDPrivateGetTypeAsync)
 UNKNOWN_FUNCTION(nandGetTypeCallback)
 UNKNOWN_FUNCTION(nandGetHomeDir)
-void NANDInitBanner(NANDBanner * banner, u32 flags, const wchar16_t * title, const wchar16_t * comment);
+void NANDInitBanner(NANDBanner * banner, u32 flags, const wchar16_t * title,
+                    const wchar16_t * comment);
 UNKNOWN_FUNCTION(_ES_GetDataDir)
 s32 NANDCheckAsync(u32 blockCount, u32 inodeCount, u32 * answer, NANDCallback * callback,
                    NANDCommandBlock * commandBlock);

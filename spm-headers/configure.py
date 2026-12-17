@@ -171,7 +171,7 @@ n.rule(
 
 n.rule(
     "validate_lst",
-    ALLOW_CHAIN + "$validate_lst check $in && touch $out"
+    ALLOW_CHAIN + "$validate_lst check $in $flags && touch $out"
 )
 
 ##########
@@ -286,9 +286,13 @@ def lst_path(region: str) -> str:
 
 def test_lsts(regions: List[str]):
     for region in regions:
-        if region in ('eu0', 'eu1'):
-            print("Warning: eu0/eu1 lsts are currently unsorted")
+        if region == 'eu1':
+            # Shared with eu0
             continue
+        if region == 'eu0':
+            flags = "--by-sections tools/section_info/eu0.yml"
+        else:
+            flags = ""
 
         path = lst_path(region)
 
@@ -298,6 +302,9 @@ def test_lsts(regions: List[str]):
             dest,
             "validate_lst",
             [path],
+            variables={
+                "flags" : flags
+            }
         )
 
 test_fns = {

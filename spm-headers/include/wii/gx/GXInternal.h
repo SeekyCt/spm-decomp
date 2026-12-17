@@ -23,19 +23,21 @@ CPP_WRAPPER(wii::gx)
                   sizeof(u32)];                                                \
     } name
 
-typedef struct _GXFifoObjImpl {
-    void* base; ///< [+0x0]
-    void* end; ///< [+0x4]
+typedef struct _GXFifoObjImpl
+{
+    void * base; ///< [+0x0]
+    void * end; ///< [+0x4]
     u32 size; ///< [+0x8]
-    void* hiWatermark; ///< [+0xC]
-    void* loWatermark; ///< [+0x10]
-    void* readPtr; ///< [+0x14]
-    void* writePtr; ///< [+0x18]
+    void * hiWatermark; ///< [+0xC]
+    void * loWatermark; ///< [+0x10]
+    void * readPtr; ///< [+0x14]
+    void * writePtr; ///< [+0x18]
     u32 count; ///< [+0x1C]
     u8 wrap; ///< [+0x20]
 } GXFifoObjImpl;
 
-typedef struct _GXLightObjImpl {
+typedef struct _GXLightObjImpl
+{
     char UNK_0x0[0xC];
     GXColor color; ///< [+0xC]
     f32 aa; ///< [+0x10]
@@ -52,19 +54,23 @@ typedef struct _GXLightObjImpl {
     f32 dirZ; ///< [+0x3C]
 } GXLightObjImpl;
 
-typedef struct _GXTexObjImpl {
+typedef struct _GXTexObjImpl
+{
     u8 todo;
 } GXTexObjImpl;
 
-typedef struct _GXTlutObjImpl {
+typedef struct _GXTlutObjImpl
+{
     u8 todo;
 } GXTlutObjImpl;
 
-typedef struct _GXTexRegionImpl {
+typedef struct _GXTexRegionImpl
+{
     u8 todo;
 } GXTexRegionImpl;
 
-typedef struct _GXTlutRegionImpl {
+typedef struct _GXTlutRegionImpl
+{
     u8 todo;
 } GXTlutRegionImpl;
 

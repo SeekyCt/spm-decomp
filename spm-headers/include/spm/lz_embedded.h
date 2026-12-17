@@ -21,7 +21,7 @@ extern u8 ag2tg[];
 extern u8 cookingText[];
 
 // Treasure map definitions
-// parse.c xml format 
+// parse.c xml format
 extern u8 treasureMapText[];
 
 // Pit of 100 Trials (Flipside & Flopside) floor definitions

@@ -1,0 +1,70 @@
+Language: Cpp
+BasedOnStyle: LLVM
+
+AlignEscapedNewlines: DontAlign
+AlignTrailingComments: Leave
+AllowShortFunctionsOnASingleLine: Empty
+AlignConsecutiveAssignments:
+  Enabled: false
+  EnumAssignments: true
+AlwaysBreakTemplateDeclarations: Yes
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterExternBlock: false
+  AfterFunction: true
+  AfterNamespace: false
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeWhile: true
+  SplitEmptyFunction: false
+  SplitEmptyNamespace: true
+  SplitEmptyRecord: true
+ColumnLimit: 100
+FixNamespaceComments: false
+IndentWidth: 4
+IndentAccessModifiers: false
+AccessModifierOffset: -4
+IndentCaseLabels: true
+IndentPPDirectives: Leave
+PointerAlignment: Middle
+ReferenceAlignment: Right
+ReflowComments: Always
+SkipMacroDefinitionBody: true
+SortIncludes: CaseInsensitive
+SpaceAfterCStyleCast: true
+SpaceBeforeCpp11BracedList: true
+
+Macros:
+  - UNKNOWN_FUNCTION(x)=void x();
+  - STRIPPED(expr)=expr;
+  - FIXED_ADDR(name, addr)=name
+
+AttributeMacros: [FLAG_ENUM, ATTRIBUTE(x), NORETURN, ALIGNED(x), ATTRIBUTE_FORMAT]
+
+IncludeCategories:
+  - Regex: ^<common.h>
+    Priority: 0
+  - Regex: ^<[^/]+>
+    Priority: 1
+  - Regex: ^<spm/
+    Priority: 2
+  - Regex: ^<wii/
+    Priority: 3
+  - Regex: ^<nw4r/
+    Priority: 4
+  - Regex: ^<msl/
+    Priority: 5
+  - Regex: .*
+    Priority: 6
+
+WhitespaceSensitiveMacros:
+  - SPM_ASSERT
+  - SPM_ASSERT_
+  - SPM_ASSERT_NM
+  - SPM_ASSERT_NM_

@@ -1,4 +1,5 @@
-// Based off of https://github.com/PistonMiner/ttyd-tools/blob/master/ttyd-tools/rel/include/evt_cmd.h
+// Based off of
+// https://github.com/PistonMiner/ttyd-tools/blob/master/ttyd-tools/rel/include/evt_cmd.h
 
 #pragma once
 
@@ -301,7 +302,7 @@
     EVT_HELPER_CMD(2, 91), EVT_HELPER_OP(indirect), EVT_HELPER_OP(out),
 
 // User function calls with validated parameter counts
-template<bool expression>
+template <bool expression>
 class expression_assert
 {
     static_assert(expression);

@@ -15,136 +15,157 @@ namespace detail {
 class LinkListImpl;
 }
 
-class LinkListNode : private NonCopyable {
+class LinkListNode : private NonCopyable
+{
     friend class detail::LinkListImpl;
 
 public:
     LinkListNode() : mNext(NULL), mPrev(NULL) {}
 
-    LinkListNode* GetNext() const {
+    LinkListNode * GetNext() const
+    {
         return mNext;
     }
-    LinkListNode* GetPrev() const {
+    LinkListNode * GetPrev() const
+    {
         return mPrev;
     }
 
 private:
-    LinkListNode* mNext; // at 0x0
-    LinkListNode* mPrev; // at 0x4
+    LinkListNode * mNext; // at 0x0
+    LinkListNode * mPrev; // at 0x4
 };
 SIZE_ASSERT(LinkListNode, 0x8)
 
 namespace detail {
 
-class LinkListImpl : private NonCopyable {
+class LinkListImpl : private NonCopyable
+{
 public:
     // Forward declaration
     class ConstIterator;
 
-    class Iterator {
+    class Iterator
+    {
         friend class LinkListImpl;
         friend class ConstIterator;
 
     public:
         Iterator() : mNode(NULL) {}
-        Iterator(LinkListNode* node) : mNode(node) {}
+        Iterator(LinkListNode * node) : mNode(node) {}
 
-        Iterator& operator++() {
+        Iterator &operator++()
+        {
             mNode = mNode->GetNext();
             return *this;
         }
 
-        Iterator& operator--() {
+        Iterator &operator--()
+        {
             mNode = mNode->GetPrev();
             return *this;
         }
 
-        LinkListNode* operator->() const {
+        LinkListNode * operator->() const
+        {
             return mNode;
         }
 
-        friend bool operator==(LinkListImpl::Iterator lhs,
-                               LinkListImpl::Iterator rhs) {
+        friend bool operator==(LinkListImpl::Iterator lhs, LinkListImpl::Iterator rhs)
+        {
             return lhs.mNode == rhs.mNode;
         }
 
     private:
-        LinkListNode* mNode; // at 0x0
+        LinkListNode * mNode; // at 0x0
     };
     SIZE_ASSERT(Iterator, 0x4)
 
-    class ConstIterator {
+    class ConstIterator
+    {
         friend class LinkListImpl;
 
     public:
         ConstIterator(Iterator it) : mNode(it.mNode) {}
 
-        ConstIterator& operator++() {
+        ConstIterator &operator++()
+        {
             mNode = mNode->GetNext();
             return *this;
         }
 
-        ConstIterator& operator--() {
+        ConstIterator &operator--()
+        {
             mNode = mNode->GetPrev();
             return *this;
         }
 
-        const LinkListNode* operator->() const {
+        const LinkListNode * operator->() const
+        {
             return mNode;
         }
 
-        friend bool operator==(LinkListImpl::ConstIterator lhs,
-                               LinkListImpl::ConstIterator rhs) {
+        friend bool operator==(LinkListImpl::ConstIterator lhs, LinkListImpl::ConstIterator rhs)
+        {
             return lhs.mNode == rhs.mNode;
         }
 
     private:
-        LinkListNode* mNode; // at 0x0
+        LinkListNode * mNode; // at 0x0
     };
     SIZE_ASSERT(ConstIterator, 0x4)
 
 protected:
-    static Iterator GetIteratorFromPointer(LinkListNode* node) {
+    static Iterator GetIteratorFromPointer(LinkListNode * node)
+    {
         return Iterator(node);
     }
 
-    LinkListImpl() {
+    LinkListImpl()
+    {
         Initialize_();
     }
     ~LinkListImpl();
 
-    Iterator GetBeginIter() {
+    Iterator GetBeginIter()
+    {
         return Iterator(mNode.GetNext());
     }
-    Iterator GetEndIter() {
+    Iterator GetEndIter()
+    {
         return Iterator(&mNode);
     }
 
-    Iterator Insert(Iterator it, LinkListNode* node);
+    Iterator Insert(Iterator it, LinkListNode * node);
 
     Iterator Erase(Iterator it);
-    Iterator Erase(LinkListNode* node);
+    Iterator Erase(LinkListNode * node);
     Iterator Erase(Iterator begin, Iterator end);
 
 public:
-    u32 GetSize() const {
+    u32 GetSize() const
+    {
         return mSize;
     }
-    bool IsEmpty() const {
+    bool IsEmpty() const
+    {
         return mSize == 0;
     }
 
-    void PopFront() {
+    void PopFront()
+    {
         Erase(GetBeginIter());
     }
-    void PopBack() {
+    void PopBack()
+    {
         Erase(GetEndIter());
     }
 
     void Clear();
 
 private:
-    void Initialize_() {
+    void Initialize_()
+    {
         mSize = 0;
         mNode.mNext = &mNode;
         mNode.mPrev = &mNode;
@@ -155,36 +176,42 @@ private:
     LinkListNode mNode; // at 0x4
 };
 
-template <typename TIter> class ReverseIterator {
+template <typename TIter>
+class ReverseIterator
+{
 public:
     ReverseIterator(TIter it) : mCurrent(it) {}
 
-    TIter GetBase() const {
+    TIter GetBase() const
+    {
         return mCurrent;
     }
 
-    ReverseIterator& operator++() {
+    ReverseIterator &operator++()
+    {
         --mCurrent;
         return *this;
     }
 
-    const typename TIter::TElem* operator->() const {
+    const typename TIter::TElem * operator->() const
+    {
         return &this->operator*();
     }
 
-    typename TIter::TElem& operator*() const {
+    typename TIter::TElem &operator*() const
+    {
         TIter it = mCurrent;
         --it;
         return *it;
     }
 
-    friend bool operator==(const ReverseIterator& lhs,
-                           const ReverseIterator& rhs) {
+    friend bool operator==(const ReverseIterator &lhs, const ReverseIterator &rhs)
+    {
         return lhs.mCurrent == rhs.mCurrent;
     }
 
-    friend bool operator!=(const ReverseIterator& lhs,
-                           const ReverseIterator& rhs) {
+    friend bool operator!=(const ReverseIterator &lhs, const ReverseIterator &rhs)
+    {
         return !(lhs.mCurrent == rhs.mCurrent);
     }
 
@@ -194,12 +221,15 @@ private:
 
 } // namespace detail
 
-template <typename T, int Ofs> class LinkList : public detail::LinkListImpl {
+template <typename T, int Ofs>
+class LinkList : public detail::LinkListImpl
+{
 public:
     // Forward declaration
     class ConstIterator;
 
-    class Iterator {
+    class Iterator
+    {
         friend class LinkList;
         friend class ConstIterator;
 
@@ -211,35 +241,42 @@ public:
         Iterator() : mIterator(NULL) {}
         Iterator(LinkListImpl::Iterator it) : mIterator(it) {}
 
-        Iterator& operator++() {
+        Iterator &operator++()
+        {
             ++mIterator;
             return *this;
         }
 
-        Iterator& operator--() {
+        Iterator &operator--()
+        {
             --mIterator;
             return *this;
         }
 
-        Iterator operator++(int) {
+        Iterator operator++(int)
+        {
             Iterator ret = *this;
             ++*this;
             return ret;
         }
 
-        T* operator->() const {
+        T * operator->() const
+        {
             return GetPointerFromNode(mIterator.operator->());
         }
 
-        T& operator*() const {
+        T &operator*() const
+        {
             return *this->operator->();
         }
 
-        friend bool operator==(Iterator lhs, Iterator rhs) {
+        friend bool operator==(Iterator lhs, Iterator rhs)
+        {
             return lhs.mIterator == rhs.mIterator;
         }
 
-        friend bool operator!=(Iterator lhs, Iterator rhs) {
+        friend bool operator!=(Iterator lhs, Iterator rhs)
+        {
             return !(lhs == rhs);
         }
 
@@ -247,7 +284,8 @@ public:
         LinkListImpl::Iterator mIterator; // at 0x0
     };
 
-    class ConstIterator {
+    class ConstIterator
+    {
         friend class LinkList;
 
     public:
@@ -258,35 +296,42 @@ public:
         ConstIterator(LinkListImpl::Iterator it) : mIterator(it) {}
         ConstIterator(Iterator it) : mIterator(it.mIterator) {}
 
-        ConstIterator& operator++() {
+        ConstIterator &operator++()
+        {
             ++mIterator;
             return *this;
         }
 
-        ConstIterator& operator--() {
+        ConstIterator &operator--()
+        {
             --mIterator;
             return *this;
         }
 
-        ConstIterator operator++(int) {
+        ConstIterator operator++(int)
+        {
             ConstIterator ret = *this;
             ++*this;
             return ret;
         }
 
-        const T* operator->() const {
+        const T * operator->() const
+        {
             return GetPointerFromNode(mIterator.operator->());
         }
 
-        const T& operator*() const {
+        const T &operator*() const
+        {
             return *this->operator->();
         }
 
-        friend bool operator==(ConstIterator lhs, ConstIterator rhs) {
+        friend bool operator==(ConstIterator lhs, ConstIterator rhs)
+        {
             return lhs.mIterator == rhs.mIterator;
         }
 
-        friend bool operator!=(ConstIterator lhs, ConstIterator rhs) {
+        friend bool operator!=(ConstIterator lhs, ConstIterator rhs)
+        {
             return !(lhs == rhs);
         }
 
@@ -303,76 +348,92 @@ public:
     LinkList() {}
     ~LinkList() {}
 
-    Iterator GetBeginIter() {
+    Iterator GetBeginIter()
+    {
         return Iterator(LinkListImpl::GetBeginIter());
     }
-    ConstIterator GetBeginIter() const {
-        return ConstIterator(const_cast<LinkList*>(this)->GetBeginIter());
+    ConstIterator GetBeginIter() const
+    {
+        return ConstIterator(const_cast<LinkList *>(this)->GetBeginIter());
     }
-    detail::ReverseIterator<Iterator> GetBeginReverseIter() {
+    detail::ReverseIterator<Iterator> GetBeginReverseIter()
+    {
         return detail::ReverseIterator<Iterator>(GetBeginIter());
     }
 
-    Iterator GetEndIter() {
+    Iterator GetEndIter()
+    {
         return Iterator(LinkListImpl::GetEndIter());
     }
-    ConstIterator GetEndIter() const {
-        return ConstIterator(const_cast<LinkList*>(this)->GetEndIter());
+    ConstIterator GetEndIter() const
+    {
+        return ConstIterator(const_cast<LinkList *>(this)->GetEndIter());
     }
-    detail::ReverseIterator<Iterator> GetEndReverseIter() {
+    detail::ReverseIterator<Iterator> GetEndReverseIter()
+    {
         return detail::ReverseIterator<Iterator>(GetEndIter());
     }
 
-    Iterator Insert(Iterator it, T* p) {
-        return Iterator(
-            LinkListImpl::Insert(it.mIterator, GetNodeFromPointer(p)));
+    Iterator Insert(Iterator it, T * p)
+    {
+        return Iterator(LinkListImpl::Insert(it.mIterator, GetNodeFromPointer(p)));
     }
 
-    Iterator Erase(T* p) {
+    Iterator Erase(T * p)
+    {
         return Iterator(LinkListImpl::Erase(GetNodeFromPointer(p)));
     }
-    Iterator Erase(Iterator it) {
+    Iterator Erase(Iterator it)
+    {
         return Iterator(LinkListImpl::Erase(it.mIterator));
     }
 
-    void PushBack(T* p) {
+    void PushBack(T * p)
+    {
         Insert(GetEndIter(), p);
     }
 
-    T& GetFront() {
+    T &GetFront()
+    {
         return *GetBeginIter();
     }
-    const T& GetFront() const {
+    const T &GetFront() const
+    {
         return *GetBeginIter();
     }
 
-    T& GetBack() {
+    T &GetBack()
+    {
         return *--GetEndIter();
     }
-    const T& GetBack() const {
+    const T &GetBack() const
+    {
         return *--GetEndIter();
     }
 
-    static Iterator GetIteratorFromPointer(T* p) {
+    static Iterator GetIteratorFromPointer(T * p)
+    {
         return GetIteratorFromPointer(GetNodeFromPointer(p));
     }
 
-    static Iterator GetIteratorFromPointer(LinkListNode* node) {
+    static Iterator GetIteratorFromPointer(LinkListNode * node)
+    {
         return Iterator(LinkListImpl::GetIteratorFromPointer(node));
     }
 
-    static LinkListNode* GetNodeFromPointer(T* p) {
-        return reinterpret_cast<LinkListNode*>(reinterpret_cast<char*>(p) +
-                                               Ofs);
+    static LinkListNode * GetNodeFromPointer(T * p)
+    {
+        return reinterpret_cast<LinkListNode *>(reinterpret_cast<char *>(p) + Ofs);
     }
 
-    static T* GetPointerFromNode(LinkListNode* node) {
-        return reinterpret_cast<T*>(reinterpret_cast<char*>(node) - Ofs);
+    static T * GetPointerFromNode(LinkListNode * node)
+    {
+        return reinterpret_cast<T *>(reinterpret_cast<char *>(node) - Ofs);
     }
 
-    static const T* GetPointerFromNode(const LinkListNode* node) {
-        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(node) -
-                                          Ofs);
+    static const T * GetPointerFromNode(const LinkListNode * node)
+    {
+        return reinterpret_cast<const T *>(reinterpret_cast<const char *>(node) - Ofs);
     }
 };
 

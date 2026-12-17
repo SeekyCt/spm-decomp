@@ -9,10 +9,11 @@
 namespace nw4r {
 namespace ut {
 
-class NonCopyable {
+class NonCopyable
+{
 protected:
     NonCopyable() {}
-    NonCopyable(const NonCopyable&) {}
+    NonCopyable(const NonCopyable &) {}
     ~NonCopyable() {}
 };
 SIZE_ASSERT(NonCopyable, 0x1)

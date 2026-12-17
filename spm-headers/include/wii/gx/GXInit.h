@@ -16,10 +16,13 @@ CPP_WRAPPER(wii::gx)
     #pragma GCC diagnostic ignored "-Wpedantic"
 #endif
 
-typedef struct _GXData {
-    union {
+typedef struct _GXData
+{
+    union
+    {
         Unk32 WORD_0x0;
-        struct {
+        struct
+        {
             u16 SHORT_0x0; ///< [+0x0]
             u16 lastWriteWasXF; ///< [+0x2]
         };
@@ -65,8 +68,10 @@ typedef struct _GXData {
     GXBool binormal; ///< [+0x525]
     GXProjectionType projType; ///< [+0x528]
     f32 proj[GX_PROJECTION_SZ - 1]; ///< [+0x52C]
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             f32 vpOx; ///< [+0x544]
             f32 vpOy; ///< [+0x548]
             f32 vpSx; ///< [+0x54C]
@@ -93,13 +98,13 @@ SIZE_ASSERT(GXData, 0x600)
     #pragma GCC diagnostic pop
 #endif
 
-extern GXData* const __GXData;
+extern GXData * const __GXData;
 
 UNKNOWN_FUNCTION(__GXDefaultTexRegionCallback)
 UNKNOWN_FUNCTION(__GXDefaultTlutRegionCallback)
 UNKNOWN_FUNCTION(__GXShutdown)
 UNKNOWN_FUNCTION(__GXInitRevisionBits)
-GXFifoObj* GXInit(void*, u32);
+GXFifoObj * GXInit(void *, u32);
 UNKNOWN_FUNCTION(__GXInitGX)
 
 CPP_WRAPPER_END()

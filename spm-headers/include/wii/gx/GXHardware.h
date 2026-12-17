@@ -16,7 +16,8 @@ CPP_WRAPPER(wii::gx)
 /**
  * FIFO write/gather pipe
  */
-extern volatile union {
+extern volatile union
+{
     // 1-byte
     char c;
     unsigned char uc;
@@ -26,14 +27,15 @@ extern volatile union {
     // 4-byte
     int i;
     unsigned int ui;
-    void* p;
+    void * p;
     float f;
 } FIXED_ADDR(WGPIPE, 0xCC008000);
 
 /**
  * FIFO commands
  */
-typedef enum {
+typedef enum
+{
     GX_FIFO_CMD_NOOP = 0x00,
 
     GX_FIFO_CMD_LOAD_BP_REG = 0x61,
@@ -45,16 +47,16 @@ typedef enum {
     GX_FIFO_CMD_LOAD_INDX_C = 0x30,
     GX_FIFO_CMD_LOAD_INDX_D = 0x38,
 
-    GX_FIFO_CMD_CALL_DL = 0x40,
+    GX_FIFO_CMD_CALL_DL   = 0x40,
     GX_FIFO_CMD_INVAL_VTX = 0x48,
 
-    GX_FIFO_CMD_DRAW_POINTS = GX_POINTS,
-    GX_FIFO_CMD_DRAW_LINES = GX_LINES,
-    GX_FIFO_CMD_DRAW_LINESTRIP = GX_LINESTRIP,
-    GX_FIFO_CMD_DRAW_TRIANGLES = GX_TRIANGLES,
+    GX_FIFO_CMD_DRAW_POINTS        = GX_POINTS,
+    GX_FIFO_CMD_DRAW_LINES         = GX_LINES,
+    GX_FIFO_CMD_DRAW_LINESTRIP     = GX_LINESTRIP,
+    GX_FIFO_CMD_DRAW_TRIANGLES     = GX_TRIANGLES,
     GX_FIFO_CMD_DRAW_TRIANGLESTRIP = GX_TRIANGLESTRIP,
-    GX_FIFO_CMD_DRAW_TRIANGLEFAN = GX_TRIANGLEFAN,
-    GX_FIFO_CMD_DRAW_QUADS = GX_QUADS
+    GX_FIFO_CMD_DRAW_TRIANGLEFAN   = GX_TRIANGLEFAN,
+    GX_FIFO_CMD_DRAW_QUADS         = GX_QUADS
 } GXFifoCmd;
 
 /**
@@ -141,11 +143,12 @@ typedef enum {
 /**
  * XF memory
  */
-typedef enum {
-    GX_XF_MEM_POSMTX = 0x0000,
-    GX_XF_MEM_NRMMTX = 0x0400,
+typedef enum
+{
+    GX_XF_MEM_POSMTX     = 0x0000,
+    GX_XF_MEM_NRMMTX     = 0x0400,
     GX_XF_MEM_DUALTEXMTX = 0x0500,
-    GX_XF_MEM_LIGHTOBJ = 0x0600
+    GX_XF_MEM_LIGHTOBJ   = 0x0600
 } GXXfMem;
 
 /**
@@ -178,17 +181,20 @@ typedef enum {
 /**
  * Enums for Tex0-Tex7 register fields
  */
-typedef enum {
+typedef enum
+{
     GX_XF_TEX_PROJ_ST, // (s,t): texmul is 2x4
     GX_XF_TEX_PROJ_STQ // (s,t,q): texmul is 3x4
 } GXXfTexProj;
 
-typedef enum {
+typedef enum
+{
     GX_XF_TEX_FORM_AB11, // (A, B, 1.0, 1.0) (used for regular texture source)
     GX_XF_TEX_FORM_ABC1  // (A, B, C, 1.0) (used for geometry or normal source)
 } GXXfTexForm;
 
-typedef enum {
+typedef enum
+{
     GX_XF_TG_REGULAR, // Regular transformation (transform incoming data)
     GX_XF_TG_BUMP,    // Texgen bump mapping
 
@@ -202,7 +208,8 @@ typedef enum {
 /**
  * Misc. hardware enums
  */
-typedef enum {
+typedef enum
+{
     GX_RAS_COLOR0A0,
     GX_RAS_COLOR1A1,
     GX_RAS_ALPHA_BUMP = 5,
@@ -212,7 +219,8 @@ typedef enum {
     GX_RAS_MAX_CHANNEL
 } GXRasChannelID;
 
-typedef enum {
+typedef enum
+{
     GX_TEVREG_COLOR,
     GX_TEVREG_KONST
 } GXTevRegType;

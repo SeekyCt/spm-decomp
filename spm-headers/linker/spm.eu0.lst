@@ -8,10 +8,9 @@
 
 /* Broadway Hardware Registers */
 
-0xcc008000:WGPIPE
+cc008000:WGPIPE
 
 /* Dol */
-
 
 // Runtime.PPCEABI.H.a
 // __mem.c
@@ -21,32 +20,45 @@
 // main.c
 8001da60:main
 
+// item_data.c
+803f5f98:itemDataTable
+// more
+
+// item_event_data.c
+80025164:getItemUseEvt
+// data
+803fbc10:itemEventDataTable
+803fc770:item_data_map_darken_evt
+803fc7e8:item_data_map_lighten_evt
+803ff190:default_item_use_evt
+// sdata
+805adf00:item_event_data_wp
+// more
+
+80025700:evt_item_event_free_work
+800277fc:evt_item_spawn_thunder
+
 // mapdata.c
 // text
 800294e0:mapDataPtr
 // data
 804031b8:mapData
 
-// evt_dimen.c (temp)
-8040f6d8:evt_dimen_handle_cutscenes
-8040f3e8:evt_dimen_handle_rifts
-8040f1a0:evt_dimen_handle_mapchanges
-
 // mobjdrv.c
+80029e50:func_80029e50
+8002a4b8:mobjHitEntry
+8002b390:mobjEntry
+8002b664:mobjDelete
+8002b72c:mobjSetPosition
 8002c834:mobjNameToPtr
 8002c8e8:mobjNameToPtrNoAssert
 8002c980:mobjRunEvent
-8002b664:mobjDelete
-8002b390:mobjEntry
 8002ca04:mobjCalcMtx
 8002cdf4:mobjCalcMtx2
-8002eb38:mobjGetModelName
-8002a4b8:mobjHitEntry
 8002d640:mobjHitOff
-8002b72c:mobjSetPosition
+8002eb38:mobjGetModelName
 8002ed80:func_8002ed80
 8002ed90:func_8002ed90
-80029e50:func_80029e50
 // data
 805adf10:mobjdrv_wp
 // more
@@ -57,15 +69,15 @@
 8002f51c:msgMain
 8003270c:msgSearch
 800327e4:msgSearchNoFallback
-80033234:msgWindow_Main
 80032f84:msgWindow_Add
+80033234:msgWindow_Main
 80033a40:msgWindow_Clear_Main
 //data
 80405bd8:msgdrv_msgIcon
 805adf18:msgdrv_msgw
 // more
 
-// offscreendrv.c 
+// offscreendrv.c
 800354d8:offscreenSetEntryType
 
 // swdrv.c
@@ -85,10 +97,10 @@
 
 // windowdrv.c
 80038b08:func_80038b08
-8003ab80:windowDispGX2_Waku_col
+80039188:windowDispGX_Kanban
 800393c8:windowDispGX_System_LoadTex
 800396e0:windowDispGX_System
-80039188:windowDispGX_Kanban
+8003ab80:windowDispGX2_Waku_col
 // bss
 805ae798:windowdrv_anim_time
 805ae79c:windowdrv_frm_ctr
@@ -96,11 +108,11 @@
 
 // winmgr.c
 8003b2c8:winMgrDisp
+8003bc2c:winMgrSetSize
 8003bc78:winMgrSelectEntry
 8003c8a8:winMgrSelect
-8003c9d0:winMgrSelectGetIndex
 8003c90c:winMgrSelectDelete
-8003bc2c:winMgrSetSize
+8003c9d0:winMgrSelectGetIndex
 8003c9d8:select_main
 8003d2ac:select_disp
 8003e5e0:select_disp2
@@ -121,22 +133,24 @@
 8003f730:acIsRunning
 8003f780:acNameToPtr
 8003f818:acMsgDisp
-80406ed8:acdrv_acDefs
 // data
+80406ed8:acdrv_acDefs
+// sdata
 805adf50:acdrv_wp
 
 // animdrv.c
+8004158c:animGetPtr
 80041a58:animGroupEntry
 8004249c:animPoseEntry
 80043410:animPoseSetAnim
 80044664:animPoseGetLoopTimes
 80044734:animPoseSetMaterialFlagOn
 80044818:animPoseSetMaterialFlagOff
-80044c8c:animPoseSetMaterialEvtColor
-80044d84:animPoseSetMaterialAnmColor
-80044ac4:animPoseSetMaterialLightFlagOn
 800448fc:animPoseSetFlagF4On
 800449e0:animPoseSetFlagF4Off
+80044ac4:animPoseSetMaterialLightFlagOn
+80044c8c:animPoseSetMaterialEvtColor
+80044d84:animPoseSetMaterialAnmColor
 80044e68:animPoseGetMaterialFlag
 80045008:animPoseGetMaterialEvtColor
 800450d8:animPoseSetDispCallback2
@@ -145,19 +159,19 @@
 80049fc4:animPoseRelease
 8004a5bc:animPoseAutoRelease
 8004c518:animGroupBaseAsync
-8004c828:animPoseGetAnimBaseDataPtr
-8004d52c:animPoseSetDispCallback
 8004c660:animPoseGetAnimPosePtr
+8004c828:animPoseGetAnimBaseDataPtr
 8004c910:animPoseGetCurrentAnim
-8004158c:animGetPtr
+8004d52c:animPoseSetDispCallback
 8004de18:animPoseGetGroupIdx
 8004df54:animPoseGetGroupIdxSubname
-// data 
+// data
 805adf58:animdrv_wp
 // more
 
 // camdrv.c
 // text
+800559ac:camLoadRoadNoRead
 80055b24:camGetPtr
 80055b38:camGetCurPtr
 80056a60:cam3dMain
@@ -168,7 +182,6 @@
 800587a0:camShakeInit_Frm
 // bss
 8050b580:camPtrTbl
-800559ac:camLoadRoadNoRead
 // more
 
 // casedrv.c
@@ -190,31 +203,6 @@
 805ae7d8:dispdrv_currentCallbackPtr
 // more
 
-800b31ac:effItemExeSetTargetNPC
-800b3014:effItemExeEntry
-
-// effdrv.c
-800616e4:effEntryType
-800618b0:effMain
-800617fc:effSetName
-80061a74:effDelete
-80061af4:effSoftDelete
-80061d78:func_80061d78
-800a2fe4:eff_item_thunder
-800a315c:func_800a315c
-800a82c0:func_800a82c0
-800bc828:damageEffect
-80061b90:effNameToPtr
-800630b8:func_800630b8
-800631b8:effSetTargetNPC
-80098ef4:eff_robo_vacuum
-80099064:robo_vacuum_set_target
-80099070:effRoboVacuumMain
-80099270:effRoboVacuumDisp
-800c63a0:effGonbabaBreathEntry
-// data
-805adf90:effdrv_wp
-
 // eff_sub.c
 8005bf08:effSubMain
 8005c47c:func_8005c47c
@@ -222,6 +210,19 @@
 8005fb00:effSubSetColorOverride
 // data
 805ae7e4:effsub_wp
+
+// effdrv.c
+800616e4:effEntryType
+800617fc:effSetName
+800618b0:effMain
+80061a74:effDelete
+80061af4:effSoftDelete
+80061b90:effNameToPtr
+80061d78:func_80061d78
+800630b8:func_800630b8
+800631b8:effSetTargetNPC
+// data
+805adf90:effdrv_wp
 
 // fadedrv.c
 80065d60:fadeEntry
@@ -243,31 +244,31 @@
 805adfc8:framedrv_wp
 
 // hitdrv.c
+8006bac0:hitDelete
+8006bd80:hitObjFlagOn
+8006be08:hitObjFlagOff
 8006c4b4:hitGrpFlagOn
 8006c6ac:hitGrpFlagOff
 8006ee2c:hitCheckFilter
+8006f920:hitNameToPtr
 8006ffe4:hitObjGetPos
-8006bac0:hitDelete
 800703b0:hitGetMapEntryBbox
 8007058c:hitGetBboxFromHitObj
 80070898:hitGetName
-8006f920:hitNameToPtr
-8006bd80:hitObjFlagOn
-8006be08:hitObjFlagOff
 // more
 
 // icondrv.c
 800721dc:iconReInit
-80072c48:iconDelete
-80072ea8:iconDispGxAlpha
-80073980:iconGX
-800731b0:iconDispGx
-800731b8:iconDispGx2
 800721f4:iconMain
 80072710:iconEntry
+80072c48:iconDelete
 80072cdc:iconDisp
+80072ea8:iconDispGxAlpha
+800731b0:iconDispGx
+800731b8:iconDispGx2
 80073444:iconDispGxCol
 80073898:iconGetWidthHeight
+80073980:iconGX
 80074690:iconNameToPtr
 80074814:iconFlagOn
 // sdata
@@ -282,7 +283,7 @@
 800777a8:itemCollectEffect
 80077c48:itemPausePhysics
 80077c90:itemUnpausePhysics
-80077CD8:itemMain
+80077cd8:itemMain
 80078b3c:itemEntry
 80079338:itemDelete
 800793e4:itemNameToPtr
@@ -317,64 +318,78 @@
 8007e0e4:itemDeleteHappyCoinEff
 // more
 
-// item_data.c
-803f5f98:itemDataTable
-// more
-
-// item_event_data.c
-80025164:getItemUseEvt
-803fbc10:itemEventDataTable
-803ff190:default_item_use_evt
-803fc770:item_data_map_darken_evt
-803fc7e8:item_data_map_lighten_evt
-// data
-805adf00:item_event_data_wp
-// more
-
 // mapdrv.c
 8007f1dc:mapGetWork
 80080b6c:mapPlayAnimationLv
+80081618:mapUnload
+8008181c:mapLoad
+8008c440:mapObjFlagOn
+8008c618:mapObjFlagOff
 8008cf30:mapGrpFlagOn
 8008d2fc:mapGrpFlagOff
 8008e11c:mapGrpFlag4On
 8008e4e8:mapGrpFlag4Off
-8008c440:mapObjFlagOn
-8008c618:mapObjFlagOff
 80090488:mapSetBlend
 800904c8:mapSetBlend2
 80090640:mapSetColor
 80090680:mapObjSetColor
 80090a80:mapGrpSetColor
-8008181c:mapLoad
-80081618:mapUnload
 // more
-
-// somewhere
-800b426c:func_800b426c
-800cd554:func_800cd554
-805aea50:errno
-1,5,15b5b0:dan_rotenShopItems
 
 // eff_spm_recovery.c
 80091654:effSpmRecoveryEntry
 80091794:func_80091794
 
-// eff_spm_levelup.c
-800abfe4:func_800abfe4
-800abf3c:effSpmLevelupEntry
+// eff_spm_hit.c
+80094020:effSpmHitEntry
 
 // eff_spm_spindash.c
 800970ac:effSpmSpindashEntry
 800971cc:effSpmSpindashSetTargetMario
 
-// eff_kemuri_test.c
-800c7944:effKemuriTestEntry
+80098ef4:eff_robo_vacuum
+80099064:robo_vacuum_set_target
+80099070:effRoboVacuumMain
+80099270:effRoboVacuumDisp
+800a2fe4:effItemThunderEntry
+800a3150:effItemThunderSetTargetMario
+800a315c:func_800a315c
+800a3548:effSpmVoltEntry
+800a82c0:func_800a82c0
+
+// eff_ddtas_block.c
+800aa838:effDdtasBlockEntry
+
+// eff_spm_levelup.c
+800abf3c:effSpmLevelupEntry
+800abfe4:func_800abfe4
+
+800b3014:effItemExeEntry
+800b31ac:effItemExeSetTargetNPC
 
 // eff_spm_confetti.c
 800b426c:effSpmConfettiEntry
 
-// eff_spm_hit.c
-80094020:effSpmHitEntry
+// eff_map_block_del.c
+800b5938:effMapBlockDelEntry
+
+// eff_map_darkness.c
+800b5f68:getVoidLevel
+800b606c:voidInit
+800b69ac:voidMain
+// data
+80409980:mapDarknessEntries
+80409bd8:voidMaps
+
+8040a7c8:whacka_defenses
+8040a7e8:whacka_anim_defs
+8040aaa8:whacka_onhit_evt
+8040ad78:whacka_move_evt
+8040b1f0:void_env_sound_setup_evt
+8040e598:evt_cutscene_pure_heart
+8040f1a0:evt_dimen_handle_mapchanges
+8040f3e8:evt_dimen_handle_rifts
+8040f6d8:evt_dimen_handle_cutscenes
 
 // eff_3d_switch.c
 800b7678:eff3dSwitchEntry
@@ -391,35 +406,16 @@
 // eff_fire.c
 800c2990:effFireEntry
 
+800c63a0:effGonbabaBreathEntry
+
+// eff_kemuri_test.c
+800c7944:effKemuriTestEntry
+
 // eff_nice.c
-800CC01C:effNiceEntry
+800cc01c:effNiceEntry
 800cc1a0:effMainFunc
 
-// eff_ddtas_block.c
-800aa838:effDdtasBlockEntry
-
-// eff_map_block_del.c
-800b5938:effMapBlockDelEntry
-
-// eff_map_darkness.c
-800b5f68:getVoidLevel
-800b606c:voidInit
-800b69ac:voidMain
-1,1,1608:evt_map_darkness_grow_void
-1,1,ee5c:evt_map_darkness_soft_delete
-// data
-80409bd8:voidMaps
-80409980:mapDarknessEntries
-
-// evt_cam.c
-800dff20:evt_cam3d_evt_zoom_in
-800e01f8:func_800e01f8
-800dfc80:evt_cam_flag_onoff
-800e0430:evt_cam_zoom_to_coords
-800e04fc:evt_cam_look_at_door
-800dfe08:evt_cam_shake
-800dfd08:evt_cam_get_target
-800dfd88:evt_cam_get_pos
+800cd554:func_800cd554
 
 // evt_snd.c
 800d2148:evt_snd_bgmon
@@ -434,12 +430,12 @@
 800d2800:evt_snd_sfxon
 800d28fc:evt_snd_sfxon_character
 800d29cc:evt_snd_sfxon_3d
-800d2294:evt_snd_player_fadeout
 800d2af4:evt_snd_sfxon_npc
 800d2b64:evt_snd_sfxon_npc_delay
+800d2c00:evt_snd_sfxon_3d_player
 800d2cd8:evt_snd_sfxon_3d_player_character
-800d2fa4:evt_snd_sfx_fadeout
 800d2f74:evt_snd_sfxoff
+800d2fa4:evt_snd_sfx_fadeout
 800d3030:evt_snd_get_last_sfx_id
 800d32a4:evt_snd_sfx_wait
 800d32e4:evt_snd_sfx_wait_name
@@ -447,22 +443,21 @@
 800d3464:evt_snd_envon_f
 800d34b8:evt_snd_string_call
 800d36f4:evt_snd_set_sfx_reverb_mode
-800d2c00:evt_snd_sfxon_3d_player
 // more
 
 // evt_sub.c
 800d37d8:evt_sub_intpl_msec_init
 800d3878:evt_sub_intpl_msec_get_value
 800d40a4:evt_sub_random
+800d41fc:evt_sub_get_dist
 800d44b0:evt_key_get_button
 800d46d8:evt_sub_set_game_speed
 800d470c:evt_sub_get_mapname
-800d4de4:func_800d4de4
-800d41fc:evt_sub_get_dist
 800d4774:evt_sub_get_entername
 800d47a8:evt_sub_set_entername
 800d4960:evt_sub_get_language
 800d4d30:evt_sub_hud_configure
+800d4de4:func_800d4de4
 800d74a0:evt_sub_display_room_name
 800d7930:evt_sub_item_select_menu
 800d8498:evt_sub_keypad
@@ -487,16 +482,16 @@
 
 // evtmgr_cmd.c
 // text
-800dcae8:evt_user_func
 800da0d4:evt_lbl
+800dcae8:evt_user_func
 800dd0b8:evt_inline_evt
-800ddd5c:evtmgrCmd
 800dd500:evt_debug_put_msg
 800dd534:evt_debug_put_reg
+800ddd5c:evtmgrCmd
 800de594:evtGetValue
 800de9b8:evtSetValue
-800df1fc:evtSetFloat
 800dedb8:evtGetFloat
+800df1fc:evtSetFloat
 // bss
 8050ce30:evt_debug_put_reg_str
 // more
@@ -506,11 +501,28 @@
 800dfa00:evt_ac_return_results
 800dfaac:evt_ac_delete
 
+// evt_cam.c
+800dfc80:evt_cam_flag_onoff
+800dfd08:evt_cam_get_target
+800dfd88:evt_cam_get_pos
+800dfe08:evt_cam_shake
+800dff20:evt_cam3d_evt_zoom_in
+800e01f8:func_800e01f8
+800e0430:evt_cam_zoom_to_coords
+800e04fc:evt_cam_look_at_door
+
+// evt_case.c
+800e0ca4:evt_run_case_evt
+800e0d78:evtRunCaseEntry
+800e0dfc:evt_exit_case_evt
+800e0e24:evt_del_case_evt
+
 // evt_door.c
 // text
 800e11b0:evtDoorGetActiveDoorDesc
 800e11e0:evt_door_wait_flag
 800e2610:evt_door_set_door_descs
+800e2908:evt_door_enable_disable_door_desc
 800e333c:evt_door_set_dokan_exit_anim
 800e3588:evt_door_set_dokan_descs
 800e3804:evt_door_enable_disable_dokan_desc
@@ -518,7 +530,6 @@
 800e4308:evt_door_enable_disable_map_door_desc
 800e45c8:evt_door_set_event
 800e468c:evt_door_openable_onoff
-800e2908:evt_door_enable_disable_door_desc
 800e47a8:evt_door_handle_spawn
 // more
 // data
@@ -539,8 +550,7 @@
 // evt_eff.c
 800e57bc:evt_eff
 800e6148:evt_eff_softdelete
-800E6250:evt_eff_fukidashi
-1,1,ce3c:evt_eff_sundale_support
+800e6250:evt_eff_fukidashi
 // more
 
 // evt_env.c
@@ -555,15 +565,9 @@
 800e7100:evt_fade_end_wait
 800e715c:evt_fade_set_center_pos
 800e71dc:evt_fade_callfade
-800E720C:evt_set_transition
+800e720c:evt_set_transition
 800e7268:evt_fade_set_transition_lengths
 // more
-
-// evt_case.c
-800e0d78:evtRunCaseEntry
-800e0dfc:evt_exit_case_evt
-800e0e24:evt_del_case_evt
-800e0ca4:evt_run_case_evt
 
 // evt_fairy.c
 800e7404:evt_fairy_all_enter_run_mode1
@@ -572,11 +576,10 @@
 800e759c:evt_fairy_set_pos_all
 800e7620:evt_fairy_get_pos
 800e7d88:evt_fairy_fly_to
-800e86dc:evt_fairy_set_anim
-800e8748:evt_fairy_wait_anim_end
 800e8214:evt_fairy_flag_onoff
 800e84e4:evt_fairy_reset
-8011f45c:func_8011f45c
+800e86dc:evt_fairy_set_anim
+800e8748:evt_fairy_wait_anim_end
 // more
 
 // evt_frame.c
@@ -611,34 +614,49 @@
 800eac54:evt_hitobj_onoff
 800eb458:evt_hit_bind_mapobj
 800eb500:evt_hit_bind_update
-800eb72c:evt_hitobj_attr_onoff
 800eb564:evt_hitobj_get_pos
+800eb72c:evt_hitobj_attr_onoff
 // more
 
 // evt_img.c
 800ec2c8:evt_img_entry
+800ec30c:evt_img_set_position
 800ec3ac:evt_img_set_paper
 800ec458:evt_img_set_paper_anim
 800ec4ec:evt_img_alloc_capture
 800ec7e0:evt_img_free_capture
 800ec8c4:evt_img_release
-800ec30c:evt_img_set_position
 800ec920:evt_img_wait_animend
 800eca64:evt_img_set_z
 
+// evt_item.c
+800ecc84:evt_item_entry
+800ecd70:evt_item_delete
+800ecda0:evt_item_set_position
+800ece50:evt_item_get_position
+800eced8:evt_item_flag_onoff
+800ecf80:evt_item_icon_flag_onoff
+800ed020:evt_item_set_alpha
+800ed0bc:evt_item_set_scale
+800ed12c:evt_item_wait_collected
+800ed188:evt_item_get_ptr
+800ed1dc:evt_item_arc_to
+800ed468:evt_item_player_hold
+800ed66c:evt_item_get_entry_name
+
 // evt_map.c
+800ed6c0:evt_mapobj_trans
+800ed7f8:evt_mapobj_scale
 800ed9b0:evt_map_set_blend
 800eda74:evt_map_blend_off
-800edf24:evt_mapobj_flag_onoff
-800edfec:evt_mapobj_flag4_onoff
-800ed6c0:evt_mapobj_trans
 800edb54:evt_mapobj_color
 800edc30:evt_map_playanim
 800edcd8:evt_map_checkanim
+800edf24:evt_mapobj_flag_onoff
+800edfec:evt_mapobj_flag4_onoff
 800ee1c4:evt_mapobj_get_position
 800ee55c:evt_mapdisp_onoff
 800ef198:evt_map_spawn_ladder
-800ed7f8:evt_mapobj_scale
 // more
 
 // evt_mario.c
@@ -652,7 +670,6 @@
 800ef908:evt_mario_get_character
 800ef958:evt_mario_set_character
 800ef988:evt_mario_set_pos
-800f19c0:evt_mario_wait_anim
 800efa4c:evt_mario_get_pos
 800efce0:evt_mario_get_height
 800efd28:evt_mario_direction_reset
@@ -662,11 +679,11 @@
 800f0304:evt_mario_walk_to
 800f046c:evt_mario_pos_change
 800f05b0:func_800f05b0
+800f09c4:evt_mario_walk_back_from_pos
 800f0d58:evt_mario_jump_to
 800f119c:evt_mario_jump_to2
-80129d8c:func_80129d8c
 800f1954:evt_mario_set_pose
-800F19C0:evt_mario_wait_anim
+800f19c0:evt_mario_wait_anim
 800f1a4c:func_800f1a4c
 800f2450:evt_mario_fairy_reset
 800f25b0:evt_set_gravity
@@ -675,46 +692,34 @@
 800f3310:evt_mario_end_intermission
 800f3334:evt_mario_start_intermission
 800f3364:evt_mario_check_3d
-800f09c4:evt_mario_walk_back_from_pos
 // more
 
 // evt_mobj.c
 // text
 800f358c:evt_mobj_entry
-800f39e4:evt_mobj_get_position
-800f3e34:evt_mobj_wait_animation_end
 800f3608:evt_mobj_delete
 800f3638:evt_mobj_exec_cancel
 800f36b0:evt_mobj_hit_onoff
+800f379c:evt_mobj_get_joint_names
 800f380c:evt_mobj_flag_onoff
+800f39e4:evt_mobj_get_position
 800f3a88:evt_mobj_set_position
 800f3b90:evt_mobj_set_scale
 800f3c98:evt_mobj_set_rotation
-800f36b0:evt_mobj_hit_onoff
 800f3da0:evt_mobj_set_anim
+800f3e34:evt_mobj_wait_animation_end
 800f422c:evt_mobj_check
+800f430c:mobj_sui
+800f46a8:mobj_sui_stg3
+800f49bc:evt_mobj_sui
+800f52a4:evt_mobj_jumpstand
+800f548c:evt_mobj_hunmer_blk
 800f5608:mobj_zyo
 800f5ad8:evt_mobj_zyo
-800f52a4:evt_mobj_jumpstand
 800f5c78:mobj_thako
 800f61ac:evt_mobj_thako
 800f6440:evt_mobj_kan
 800f6610:evt_mobj_arrow
-800f8408:mobj_blk_gravity
-800f8be8:evt_mobj_blk
-800fb118:evt_mobj_save_blk
-800f430c:mobj_sui
-800f46a8:mobj_sui_stg3
-800f49bc:evt_mobj_sui
-800f379c:evt_mobj_get_joint_names
-800f548c:evt_mobj_hunmer_blk
-800f9688:evt_mobj_eria_block
-800fa024:evt_mobj_fire_block
-800fa75c:evt_mobj_hip_kui
-
-800fab28:mobjGetKazePosition
-800fab88:updateKazePosition
-800fac0c:mobjDeleteKaze
 800f71d8:mobj_blk_multicoin
 800f7680:mobj_blk_breakable
 800f7ac0:mobj_blk_used
@@ -725,6 +730,14 @@
 800f821c:mobj_blk_colour
 800f8408:mobj_blk_gravity
 800f8a08:mobj_blk_bleck_switch
+800f8be8:evt_mobj_blk
+800f9688:evt_mobj_eria_block
+800fa024:evt_mobj_fire_block
+800fa75c:evt_mobj_hip_kui
+800fab28:mobjGetKazePosition
+800fab88:updateKazePosition
+800fac0c:mobjDeleteKaze
+800fb118:evt_mobj_save_blk
 // more
 // data
 8041b6d8:mobj_save_blk_sysevt
@@ -734,10 +747,10 @@
 800fb280:_evt_msg_print
 800fba54:evt_msg_print
 800fbad8:evt_msg_print_insert
-800fbe74:evt_msg_continue
-800fbf4c:evt_msg_select
 800fbc64:evt_msg_print_add
 800fbd00:evt_msg_print_add_insert
+800fbe74:evt_msg_continue
+800fbf4c:evt_msg_select
 800fc02c:evt_msg_toge
 800fd0c4:evt_msg_fmt_str
 // more
@@ -745,12 +758,6 @@
 // evt_npc.c
 800fde94:evtNpcNameToPtr
 800fdfd4:evtNpcNameToPtr_NoAssert
-800fef30:evt_npc_set_scale
-800ff8f8:func_800ff8f8
-80102c7c:evt_npc_get_hp
-80102d3c:evt_npc_get_max_hp
-80102dfc:evt_npc_set_hp
-801037a4:evt_npc_flag46C_onoff
 800fe124:evt_npc_get_position
 800fe21c:evt_npc_set_position
 800fe668:evt_npc_rotate
@@ -760,14 +767,17 @@
 800ff470:evt_npc_set_color
 800ff5a4:evt_npc_set_part_color
 800ff6f4:evt_npc_set_all_part_color
+800ff8f8:func_800ff8f8
 800ffbd8:evt_npc_walk_to
-801006fc:evt_npc_arc_to
 801004c0:evt_npc_jump_to
+801006fc:evt_npc_arc_to
 80102574:evt_npc_glide_to
 80102bf8:evt_npc_restart_evt_id
+80102c7c:evt_npc_get_hp
 80102d3c:evt_npc_get_max_hp
+80102dfc:evt_npc_set_hp
 80102e68:evt_npc_delete
-80102EB8:evt_npc_stats_set_up
+80102eb8:evt_npc_stats_set_up
 80102f5c:evt_npc_entry
 80103054:evt_npc_add_flip_part
 80103108:evt_npc_set_anim
@@ -775,12 +785,13 @@
 80103410:evt_npc_wait_anim_end
 8010368c:evt_npc_flag8_onoff
 80103718:evt_npc_flagC_onoff
+801037a4:evt_npc_flag46C_onoff
 801039b8:evt_npc_animflag_onoff
 80103dbc:evt_npc_get_unitwork
 80103ea8:evt_npc_set_unitwork
+80104084:evt_npc_set_partswork
 80104694:evt_npc_set_move_mode
 801046f4:evt_npc_get_damage_type
-80104084:evt_npc_set_partswork
 801049ec:func_801049ec
 80104a3c:func_80104a3c
 80104c94:evt_npc_set_property
@@ -790,23 +801,23 @@
 801055a4:evt_npc_finish_flip_instant
 801055ec:evt_npc_check_3d
 80105708:evt_npc_flip_to
+80105768:evt_npc_flip
 80105924:evt_npc_get_axis_movement_unit
 801059d0:evt_npc_set_axis_movement_unit
-80105768:evt_npc_flip
 80106390:evt_read_setup_file
 80106724:evt_npc_entry_from_template
-801072a4:func_801072a4
 80106db4:evt_npc_spawn_sammer_guy
+801072a4:func_801072a4
 80107540:evt_npc_id_to_name
 80107bcc:evt_npc_set_camid
-801072a4:func_801072a4
 80107c38:func_80107c38
 80107cfc:evt_npc_freeze_all
 80107d20:evt_npc_unfreeze_all
 80108194:func_80108194
+801084fc:npc_dimeen_l_box_deal_damage
 801086fc:evt_npc_get_active_count
 80108d98:evt_npc_set_part_attack_power
-801093E0:evt_npc_wait_axis_movement_unit_end
+801093e0:evt_npc_wait_axis_movement_unit_end
 80109548:evt_npc_set_thoreau_override
 80109900:marioLuigiNpcDispCb
 80109a00:peachNpcDispCb
@@ -819,25 +830,7 @@
 8010a910:evt_npc_teleport_effect
 8010be00:evt_npc_agb_async
 8010be80:evt_npc_tribe_agb_async
-801f0d30:func_801f0d30
-801f1880:func_801f1880
-801f2344:func_801f2344
-801f2af8:func_801f2af8
-801f2664:func_801f2664
-802154fc:func_802154fc
-80215514:func_80215514
-80215540:func_80215540
-80215f44:func_80215f44
-8021fbac:bomb_damage_mario
-80224804:func_80224804
-80224874:func_80224874
-80225380:func_80225380
-1,1,24fe4:evt_npc_sammer_display_count
 // more
-
-// not sure where you want this
-8040E598:evt_cutscene_pure_heart
-80436a68:wracktail_defeat
 
 // evt_offscreen.c
 8010c4a4:evt_offscreen_entry
@@ -849,48 +842,56 @@
 8010c660:evt_paper_delete
 
 // evt_pouch.c
-8010c80c:evt_pouch_add_xp
-8010c6c8:evt_pouch_get_hp
 8010c698:evt_pouch_set_hp
+8010c6c8:evt_pouch_get_hp
 8010c714:evt_pouch_add_hp
-8010c7c0:evt_pouch_get_xp
 8010c744:evt_pouch_get_max_hp
 8010c790:evt_pouch_set_max_hp
-8010c86c:evt_pouch_get_attack
+8010c7c0:evt_pouch_get_xp
+8010c80c:evt_pouch_add_xp
 8010c83c:evt_pouch_set_attack
+8010c86c:evt_pouch_get_attack
 8010c8b8:evt_pouch_add_attack
 8010c8e8:evt_pouch_set_coins
 8010c918:evt_pouch_get_coins
 8010c964:evt_pouch_add_coins
-8010c9c4:evt_pouch_check_have_item
 8010c994:evt_pouch_add_item
-8010CA18:evt_pouch_remove_item
+8010c9c4:evt_pouch_check_have_item
+8010ca18:evt_pouch_remove_item
 8010cb60:evt_pouch_set_pixl_selected
 8010cc74:evt_pouch_check_free_use_item
-8010cdd4:evt_pouch_set_level
 8010cd88:evt_pouch_get_level
+8010cdd4:evt_pouch_set_level
 8010ce04:evt_pouch_get_next_level_xp
 8010cffc:evt_pouch_increment_enemies_defeated
 
 // evt_seq.c
 8010d028:evt_seq_set_seq
 8010d0a0:evt_seq_wait
-8010D0F0:evt_seq_mapchange
+8010d0f0:evt_seq_mapchange
 // more
 
 // evt_shop.c
-80111d1c:evt_shop_set_defs
-804220D0:saffronCookingScript
 8010d194:evt_shop_wait_coin_sfx
 8010e8bc:evt_shop_merlee_charm_eff
 80111378:evt_shop_build_flimm_pit_item_tables
+80111d1c:evt_shop_set_defs
+804220d0:saffronCookingScript
 // more
+
+// mot_swim.c
+80113cb0:func_80113cb0
+801177e4:func_801177e4
+
+// mot_walk.c
+80118f40:marioGetWalkSpd
+80118f80:marioGetDashSpd
 
 // fairy.c
 8011e90c:fairyItemIdToPtr
+8011f45c:func_8011f45c
 
 // mario.c
-801243a8:marioMain
 80121e50:marioGetGameSpeedScale
 80121f48:marioGetPtr
 801226f0:marioUpdateCharProperties
@@ -910,8 +911,9 @@
 80126d48:marioGetScreenPos
 8012823c:marioEffectFlagOn
 80128360:marioEffectFlagOff
-80129db8:func_80129db8
 80128fd4:marioDrawAfterimg
+80129d8c:func_80129d8c
+80129db8:func_80129db8
 8012a3a8:marioCalcDamageToEnemy
 8012a680:marioTakeDamage
 8012af74:marioDropCatch
@@ -921,31 +923,46 @@
 8012b50c:marioSetGravity
 8012b6cc:marioGetGravity
 8012bd5c:marioHandleSquash
-//data
+// data
+804265e8:marioCharPoseNames
+80426608:marioCharBackPoseNames
+// sbss
 805ae8e8:mario_gameSpeedScale
 // more
+
+// mario_fairy.c
+801311bc:marioFairyUse
+// data
+80426b30:fairyUseFuncs
+
+// mario_hit.c
+80131488:clear_hitobj_ride
+80131690:clear_hitobj_hammer_wall
+801317a0:marioGetWidth
+801318f8:marioGetHeight
+80131ad4:marioGetHitboxWidth
+80131ee8:func_80131ee8
+80133dbc:func_80133dbc
+80143064:marioJumpNpc
 
 // mario_motion.c
 80143370:marioMotion
 801433dc:marioChgMot
-8014465c:marioCalcFramesToPeak
-80144908:marioCalcFramesToTerminalVel
-80146570:marioEndMotIfJump
-80146f0c:func_80146f0c
 801433e4:marioChgMotSub
 801435dc:marioSetJumpPara
+8014465c:marioCalcFramesToPeak
+80144908:marioCalcFramesToTerminalVel
 80144bbc:marioSetJumpParaDirect
 80145398:marioJump
 80145a44:marioFall
+80146570:marioEndMotIfJump
+80146f0c:func_80146f0c
 80147570:marioChangeCharacter
 80147604:_marioChangeCharacter
 80147e18:marioChangePixl
 801484fc:marioCheckCharAbilityCanUse
 80148c28:func_80148c28
-801624b8:boomerFuseMain
 // data
-804265e8:marioCharPoseNames
-80426608:marioCharBackPoseNames
 80426bb8:marioMotTbl
 80426e28:marioJumpFallParaDefs
 // more
@@ -967,21 +984,18 @@
 8014d4e8:pouchGetMaxHp
 8014d4f8:pouchGetXp
 8014d508:pouchAddXp
-8014d3c8:pouchGetAttack
-8014f7c8:pouchGetCardCount
 8014d548:pouchSetCoin
 8014d57c:pouchGetCoin
 8014d58c:pouchAddCoin
-8014d1bc:pouchSetLevel
-8014d394:pouchSetAttack
 8014d5f8:pouchAddItem
 8014dbf4:pouchCheckHaveItem
 8014df4c:pouchRemoveItem
+8014e6d0:pouchRemoveItemIdx
 8014eb68:pouchRemoveShopItem
 8014ef98:pouchGetCharInfo
+8014f018:pouchMakeCharNotSelectable
 8014f080:pouchGetPixlInfo
-8014F018:pouchMakeCharNotSelectable
-8014F154:pouchMakePixlNotSelectable
+8014f154:pouchMakePixlNotSelectable
 8014f31c:pouchGetCurPixl
 8014f408:pouchSetPixlSelected
 8014f7c8:pouchGetCardCount
@@ -992,13 +1006,11 @@
 8014fc20:pouchCountChars
 8014fc70:pouchCountPixls
 8014fdb0:pouchCheckFreeUseItem
-8014e6d0:pouchRemoveItemIdx
 // more
 // bss
 80511a28:mario_pouch_work
 
 // mario_sbr.c
-80146570:marioCheck2HeldFor2
 801502bc:marioAdjustMoveDir
 80150478:marioFaceLeft
 801504b0:marioFaceRight
@@ -1009,60 +1021,44 @@
 // mario_status.c
 80154f3c:marioStatusApplyStatuses
 8015601c:marioStatusEntry
-80156dec:statusFlippedControlsMain
+801562a8:marioCheckStatusPauseMot
 8015640c:statusPoisonMain
 801568f0:statusNoSkillsMain
-801562a8:marioCheckStatusPauseMot
-
-// mario_fairy.c
-801311bc:marioFairyUse
-// data
-80426b30:fairyUseFuncs
-
-// mot_fairy_mario.c
-8016c0ac:fairySpindashUseFunc
-8016571c:mot_fleep
-80166504:mot_fleep_post
-8016c0b4:mot_spindash
-8016c568:mot_spindash_post
-8016ece4:fairyHammerHitChk
-80166904:func_80166904
-80167320:func_80167320
-80170384:func_80170384
-8016e520:mot_hammer
-8016ebb0:mot_hammer_post
-
-// mario_hit.c
-80131488:clear_hitobj_ride
-801317a0:marioGetWidth
-801318f8:marioGetHeight
-80131ad4:marioGetHitboxWidth
-80131690:clear_hitobj_hammer_wall
-80131ee8:func_80131ee8
-80133dbc:func_80133dbc
-80143064:marioJumpNpc
-
-// mot_walk.c
-80118f40:marioGetWalkSpd
-80118f80:marioGetDashSpd
-
-// mot_swim.c
-80113cb0:func_80113cb0
-801177e4:func_801177e4
+80156dec:statusFlippedControlsMain
 
 // mot_damage.c
 80161cf8:onHpEquals0
 
+// mot_fairy_mario.c
+801624b8:boomerFuseMain
+8016571c:mot_fleep
+80166504:mot_fleep_post
+80166904:func_80166904
+80167320:func_80167320
+8016c0ac:fairySpindashUseFunc
+8016c0b4:mot_spindash
+8016c568:mot_spindash_post
+8016e520:mot_hammer
+8016ebb0:mot_hammer_post
+8016ece4:fairyHammerHitChk
+80170384:func_80170384
+
 // mot_jump.c
-801750fc:motJumpNpcPlaySfx
 80174fec:motJumpPlaySfx
+801750fc:motJumpNpcPlaySfx
 
 // mot_hit.c
 80175bcc:mot_hit
 
 // mot_slit.c
-80176a10:func_80176a10
 80176758:func_80176758
+80176a10:func_80176a10
+
+// seq_gameover.c
+801789f4:seq_gameOverInit
+80178af4:seq_gameOverExit
+80178b68:seq_gameOverMain
+// more
 
 // seq_logo.c
 80179140:seq_logoMain
@@ -1077,27 +1073,11 @@
 805ae0a8:seq_mapchange_wp
 // more
 
-// seq_gameover.c
-801789f4:seq_gameOverInit
-80178af4:seq_gameOverExit
-80178b68:seq_gameOverMain
-// more
-
 // seq_title.c
 8017b130:seq_titleInit
 8017b250:seq_titleMain
 8017b410:seq_titleExit
 8017bc4c:getDanMapName
-// more
-
-// seq_load.c
-8017c10c:seq_loadInit
-8017c13c:seq_loadMain
-8017c138:seq_loadExit
-// more
-
-// seq_game.c
-8017ce44:seq_gameInit
 // more
 
 // seqdrv.c
@@ -1106,8 +1086,21 @@
 8017bf6c:seqMain
 8017c074:seqSetSeq
 8017c084:seqGetSeq
-// data
+// bss
 80512360:seqWork
+
+// seqdef.c
+804287a8:seq_data
+
+// seq_load.c
+8017c10c:seq_loadInit
+8017c138:seq_loadExit
+8017c13c:seq_loadMain
+// more
+
+// seq_game.c
+8017ce44:seq_gameInit
+// more
 
 // seq_load_sub.c
 // text
@@ -1151,7 +1144,6 @@
 80188628:pausewinSetMessageCard
 80188a64:pluswinKeyItemMain
 80189cf0:pluswinChapterWinOpen
-80181248:levelUpWindowMain
 // more
 // data
 80513970:pausewinCardDescBuf
@@ -1165,17 +1157,17 @@
 
 // hud.c
 80199490:hudLoadStats
-80199ad0:hudHide
-80199cc4:hudStartCountdown
-8019a16c:hudDisp
 801994e0:hudMain
 80199a74:hudGetPos
-80199ba8:hudUnhide
 80199a90:hudUnhideAlt
+80199ad0:hudHide
+80199ba8:hudUnhide
 80199c74:hudUnblockDisp
 80199c88:hudBlockDisp
+80199cc4:hudStartCountdown
 80199cf8:hudCheckStatsDesynced
 80199d98:hudUpdateStats
+8019a16c:hudDisp
 // data
 805ae100:hud_wp
 // more
@@ -1189,21 +1181,17 @@
 // more
 
 // system.c
+8019c508:getSpmarioDVDRoot
+8019c54c:__assert2
+8019c62c:reviseAngle
+8019c688:distABf
+8019c8ac:sincosf
+8019cf84:qqsort
 8019d150:rand
 8019d254:irand
-8019c54c:__assert2
-8019cf84:qqsort
-8019c688:distABf
-8019c508:getSpmarioDVDRoot
-8019c62c:reviseAngle
-8019c8ac:sincosf
 8019dc94:intplGetValue
 // data
 805ae11c:RANDOM_SEED
-// more
-
-// debug.c
-8019e33c:OSPanic
 // more
 
 // dvdmgr.c
@@ -1211,6 +1199,10 @@
 8019e1e4:DVDMgrRead
 8019e2e0:DVDMgrClose
 8019e320:DVDMgrGetLength
+// more
+
+// debug.c
+8019e33c:OSPanic
 // more
 
 // filemgr.c
@@ -1312,9 +1304,6 @@
 // sbss
 805ae9c1:spmario_doShutdown
 
-// seqdef.c
-804287a8:seq_data
-
 // DEMOInit.c
 801a94c8:DEMOBeforeRender
 801a9590:DEMODoneRender
@@ -1347,49 +1336,111 @@
 801c8d70:func_801c8d70
 801c9ac8:npcGetTribe
 801c9adc:npcGetWorkPtr
-801cc150:npcDamageMario
 801ca1a4:func_801ca1a4
+801cc150:npcDamageMario
 801cdb84:func_801cdb84
 801d233c:npcFreezeAll
-801e5fd0:func_801e5fd0
 // more
 // data
-805ae188:npcdrv_wp
+80436a68:wracktail_defeat
+80439b70:spinyDefenses
+80439e58:npc_drop_item_evt
+8043bc68:evt_8043bc68
 8043bf30:npcTribes
 80449888:npcEnemyTemplates
+// sdata
+805ae188:npcdrv_wp
 // more
 
-// npcmisc.c
-// TODO: this isn't a proper file, figure out what it really is
+801d7d74:func_801d7d74
+801d8d94:func_801d8d94
+801d9a88:func_801d9a88
+801da3f0:npcZunbabaSegmentDispCb
+801da5a8:npcZunbabaHeadDispCb
+801e0678:func_801e0678
+801e26b0:npc_zunbaba_init_work
 801e3a1c:npcDropItem
 
 // npc_dimeen_l.c
 // text
-801084fc:npc_dimeen_l_box_deal_damage
 801e59c4:npc_dimeen_l_determine_move_pos
 // data
 80457140:dimen_unk_fight_script_1
 80457190:dimen_unk_fight_script_2
 80459028:dimen_unk_fight_script_3
-8045B9E0:superDimentioHeadDefenses
-8045B9F8:superDimentioBodyDefenses
-//more
+8045b9e0:superDimentioHeadDefenses
+8045b9f8:superDimentioBodyDefenses
+// more
+
+8047db80:lakitu_onspawn_child
+80483010:kameks_unk7
+8048389c:dark_broom_kamek_unk7
+8049376c:goomba_unk2_child
+804b4f80:npc_tile_common_onspawn_evt
+804de028:skellobits_unk2
+804de244:skellobits_unk7
+804de5b4:skellobits_unk8
+804e3cb8:spinyUnk2c
+805ae9f0:zunbaba_wp
+
+801e5fd0:func_801e5fd0
+801f0d30:func_801f0d30
+801f1880:func_801f1880
+801f2344:func_801f2344
+801f2664:func_801f2664
+801f2af8:func_801f2af8
+801f6514:func_801f6514
+801f8220:func_801f8220
+801f9294:func_801f9294
+801f9cfc:func_801f9cfc
+801fa3d0:func_801fa3d0
+801ffc88:npc_jugemu_toss_spiny
+801fff0c:lakitu_count_spinies
+80200f5c:func_80200f5c
+80202ea8:func_80202ea8
+80203608:func_80203608
+80203808:func_80203808
+80203fc8:bowser_spawn_fire
+802052fc:func_802052fc
+80206a84:func_80206a84
+80207a24:luigi_boss_set_stats
+80207c6c:luigi_superjump_atk
+8021259c:func_8021259c
 
 // npc_shadoo
 802154fc:func_802154fc
 80215514:func_80215514
 80215540:func_80215540
 80215f44:func_80215f44
-80224804:func_80224804
-80224874:func_80224874
-80225380:func_80225380
+
+8021907c:npc_tile_init_work
+80219118:npc_tile_setup_work
 
 // npc_ninja.c
 // data
 8021de00:ninjoe_bomb_calc_chance
-8021fbac:bomb_damage_mario
+8021e8ac:func_8021e8ac
+8021eaac:func_8021eaac
 8021ec54:ninjoe_thoreau_override
-//more
+8021fbac:bomb_damage_mario
+// more
+
+802200c8:shellPart1UpdateFunc
+802201d8:shellPart2UpdateFunc
+80220b88:uranoko_idk
+80221578:backCursyaHit
+80221cf4:func_80221cf4
+802232c0:func_802232c0
+80224804:func_80224804
+80224874:func_80224874
+80225380:func_80225380
+802259f0:func_802259f0
+8022e008:func_8022e008
+80234368:func_80234368
+80234d3c:func_80234d3c
+80234fd4:func_80234fd4
+802355f8:func_802355f8
+802362d8:spinyUpdateFunc
 
 // wpadmgr.c
 8023697c:wpadGetWork
@@ -1407,34 +1458,25 @@
 802388cc:spsndClearFlag
 8023a818:__spsndSFXOn
 8023b0f0:spsndSFXOn
-8023b2a0:spsndSFXOff
 8023b108:spsndSFXOnVol
 8023b298:spsndSFXOn_3D
-8023b77c:func_8023b77c
-8023cfe8:spsndBGMSetVol
-8023cab4:spsndBGMFadeout
-8023cc9c:spsndBGMFadein
-8023c93c:spsndBGMOn
-8023c4d8:spsndBGMOn_f_d
-8023c948:spsndBGMOff_f_d
-8023cab0:spsndBGMOff_f_d_alt
-8023d1b0:spsndCheckBgmPlaying
+8023b2a0:spsndSFXOff
 8023b4d4:spsndSetSfxPlayerPos
 8023b680:func_8023b680
+8023b77c:func_8023b77c
+8023c4d8:spsndBGMOn_f_d
+8023c93c:spsndBGMOn
+8023c948:spsndBGMOff_f_d
+8023cab0:spsndBGMOff_f_d_alt
+8023cab4:spsndBGMFadeout
+8023cc9c:spsndBGMFadein
+8023cfe8:spsndBGMSetVol
+8023d1b0:spsndCheckBgmPlaying
 // data
 80532fe0:spsndBgmPlayers
 805339f0:spsnd_work
 805aea18:spsbgmlist
 805aea1c:spssfxlist
-// more
-
-// nw4r::lyt.cpp
-802f2860:func_802f2860
-
-// nw4r::snd.cpp
-8030019c:Skip
-8030afc0:GetBasicPlayer
-8030a548:UpdateLoadingBlockIndex
 // more
 
 // relmgr.c
@@ -1464,7 +1506,7 @@
 // evt_nand.c
 8024154c:evt_nand_write_save
 8024174c:evt_nand_update_save
-// more 
+// more
 // data
 804e5658:savefile_update_evt
 804e5c20:evt_memcard_save
@@ -1478,11 +1520,14 @@
 // data
 805ae1b8:homebuttondrv_wp
 
-// search.c 
+// search.c
 8024602c:searchGetNpcMsg
 // more
 // data
 805ae1c0:search_wp
+
+8024b198:func_8024b198
+8024bc8c:func_8024bc8c
 
 // lz_embedded.c
 80358d88:ag2tg
@@ -1494,37 +1539,44 @@
 802560a4:__div2i
 // more
 // MSL_C.PPCEABI.bare.H.a
-// printf.c
+// text
+8025a874:memmove
+8025a998:memcmp
 8025cf40:vsprintf
 8025cfc0:snprintf
 8025d098:sprintf
-// scanf.c
 8025e784:sscanf
-// string.c
-8025ec04:strstr
-// more
-// string.c
-8025a874:memmove
-8025a998:memcmp
 8025e8fc:strcpy
 8025e9bc:strncpy
 8025ea00:strcat
 8025ea78:strcmp
 8025eb94:strncmp
 8025ebd4:strchr
+8025ec04:strstr
 80260bbc:strlwr
-80267018:strlen
-// more
-
-// math
+80263ea0:cos
 80263f74:floor
+802642ac:sin
 80264408:pow
 80264658:sqrt
+80267018:strlen
+// more
+// sbss
+805aea50:errno
 
-// s_cos.c
-80263ea0:cos
-// s_sin.c
-802642ac:sin
+// exi.a
+// text
+8026a940:EXIImm
+8026ad58:EXISync
+8026b058:__EXIProbe
+8026b3a8:EXISelect
+8026b4d8:EXIDeselect
+8026bb3c:EXILock
+8026bc38:EXIUnlock
+8026bd38:EXIGetID
+// more
+// bss
+80537ed8:Ecb
 
 // os.a
 // OSArena.c
@@ -1573,6 +1625,11 @@
 // OSLink.c
 80274c0c:OSLink
 // more
+// OSMutex.c
+80275a50:OSInitMutex
+80275a88:OSLockMutex
+80275b64:OSUnlockMutex
+// more
 // OSReboot.c
 // text
 80275c98:__OSReboot
@@ -1598,16 +1655,12 @@
 // OSTime.c
 80278370:OSGetTime
 // more
-// OSMutex.c
-80275a50:OSInitMutex
-80275a88:OSLockMutex
-80275b64:OSUnlockMutex
 
 // mtx.a
 // mtx.c
-8027a2d0:PSMTXConcat
 8027a270:PSMTXIdentity
 8027a29c:PSMTXCopy
+8027a2d0:PSMTXConcat
 8027a55c:PSMTXRotRad
 8027a7b4:PSMTXTrans
 8027a7e8:PSMTXTransApply
@@ -1668,15 +1721,15 @@
 802915a0:GXInitTexObj
 802917f4:GXInitTexObjLOD
 802929d4:GXSetTevOp
-80292ae8:GXSetTevColorOp
-80292b98:GXSetTevColor
-80292d58:GXSetTevSwapMode
 80292a68:GXSetTevColorIn
+80292aa8:GXSetTevAlphaIn
+80292ae8:GXSetTevColorOp
 80292b40:GXSetTevAlphaOp
+80292b98:GXSetTevColor
 80292c5c:GXSetTevKColor
 80292cb8:GXSetTevKColorSel
 80292d08:GXSetTevKAlphaSel
-80292aa8:GXSetTevAlphaIn
+80292d58:GXSetTevSwapMode
 80292e10:GXSetAlphaCompare
 80292ed4:GXSetTevOrder
 80293030:GXSetNumTevStages
@@ -1700,6 +1753,8 @@
 8029540c:MEMFindContainHeap
 // more
 // mem_expHeap.c
+80295a5c:MEMCreateExpHeapEx
+80295b0c:MEMDestroyExpHeap
 80295b3c:MEMAllocFromExpHeapEx
 80295bec:MEMFreeToExpHeap
 80295cb8:MEMGetAllocatableSizeForExpHeapEx
@@ -1722,11 +1777,11 @@
 802986f8:IOS_WriteAsync
 802987f8:IOS_Write
 80298900:IOS_SeekAsync
-8029902c:iosCreateHeap
 802989e0:IOS_IoctlAsync
 80298b18:IOS_Ioctl
 80298d84:IOS_IoctlvAsync
 80298e68:IOS_Ioctlv
+8029902c:iosCreateHeap
 8029915c:iosAlloc
 80299360:iosAllocAligned
     // sdata
@@ -1745,30 +1800,24 @@
 8029c5b0:NANDCheckAsync
 // more
 
-// exi.a
-// text
-8026a940:EXIImm
-8026ad58:EXISync
-8026b058:__EXIProbe
-8026b3a8:EXISelect
-8026b4d8:EXIDeselect
-8026bb3c:EXILock
-8026bc38:EXIUnlock
-8026bd38:EXIGetID
-// more
-// bss
-80537ed8:Ecb
-
 // cx.a
 802e2598:CXGetUncompressedSize
 802e25d8:CXUncompressLZ
 802e270c:CXGetCompressionHeader
 
 // tpl.c
-802e3200:TPLGet
 802e30ec:TPLBind
 802e3200:TPLGet
 802e3220:TPLGetGXTexObjFromPalette
+// more
+
+// nw4r::lyt.cpp
+802f2860:func_802f2860
+
+// nw4r::snd.cpp
+8030019c:Skip
+8030a548:UpdateLoadingBlockIndex
+8030afc0:GetBasicPlayer
 // more
 
 /* Rel */
@@ -1782,20 +1831,17 @@
 //   80cf5180 5 .data
 //   80f64340 6 .bss
 
-// relocatable_module.c
-1,1,3e798:_prolog
-//more
+1,1,1608:evt_map_darkness_grow_void
+1,1,52e4:evt_machi_set_elv_descs
 
-// aa1_01.c 
-// data
-1,5,154820:aa1_01_mario_house_transition_evt
+// mi4.c
+1,1,cac4:mi4MimiHolographicEffect
 
-// aa3_01.c 
-// data
-1,5,159d88:aa3_01_credits_evt
+1,1,ce3c:evt_eff_sundale_support
+1,1,ee5c:evt_map_darkness_soft_delete
+1,1,15af0:sp1_points
 
 // machi.c
-1,1,52e4:evt_machi_set_elv_descs
 1,5,1feac:mac_06_pure_heart_return_evt
 // more
 
@@ -1803,9 +1849,6 @@
 // data
 1,5,3aa88:he1_01_tippi_tutorial_evt
 // more
-
-// mi4.c
-1,1,cac4:mi4MimiHolographicEffect
 
 // mi4_06.c
 1,5,67620:mi4_06_merlee_cutscene_evt
@@ -1822,16 +1865,6 @@
 // data
 1,5,896f8:ta4_02_chest_open_evt
 
-// ta4_02.c
-// data
-1,5,896f8:ta4_02_chest_open_evt
-
-
-// bos_01.c 
-// data
-1,1,38c9c:evt_bos_01_pure_heart_set_pos
-1,1,38d48:evt_bos_01_pure_heart_get_pos
-
 // sp4_13.c
 // text
 1,1,16854:spReturnAngryAnimPos
@@ -1846,11 +1879,18 @@
 1,5,aa4a0:brobot_appear_evt
 // more
 
+1,1,24fe4:evt_npc_sammer_display_count
+
+// wa1_02.c
+1,5,d2820:sammerDefsCh6
+1,5,d2cd0:sammerDefsEndgame
+// more
+
 // an2_08.c
 // text
 1,1,2700c:func_80c6c908
 1,1,27050:rpgHandleMenu
-1,1,273D0:func_80c6cccc
+1,1,273d0:func_80c6cccc
 1,1,27590:rpg_screen_draw
 1,1,27c88:evt_rpg_npctribe_handle
 1,1,27f80:evt_rpg_change_menu_flag
@@ -1901,6 +1941,19 @@
 1,5,137ff0:ls3_12_blk_hit
 1,5,138200:ls3_12_dimentio_intro
 
+// aa1_01.c
+// data
+1,5,154820:aa1_01_mario_house_transition_evt
+
+// aa3_01.c
+// data
+1,5,159d88:aa3_01_credits_evt
+
+// bos_01.c
+// data
+1,1,38c9c:evt_bos_01_pure_heart_set_pos
+1,1,38d48:evt_bos_01_pure_heart_get_pos
+
 // dan.c
 // text
 1,1,3c5b4:evt_dan_read_data
@@ -1941,7 +1994,7 @@
 1,5,15b400:dan_chestRoomMapDoorDescs
 1,5,15b440:dan_exit_pipe_sign_interact_evt
 1,5,15b478:dan_chest_open_evt
-1,5,15b5b0:rotenShopItems
+1,5,15b5b0:dan_rotenShopItems
 1,5,15b6c8:dan_rotenShopDef
 1,5,15b6e0:dan_rotenTribeAnimDefs
 1,5,15b720:dan_chest_room_init_evt
@@ -1972,102 +2025,6 @@
 // bss
 1,6,1548:dan_wp
 
-// evt_item.c
-800277fc:evt_item_spawn_thunder
-80025700:evt_item_event_free_work
-800ecc84:evt_item_entry
-800ecd70:evt_item_delete
-800ecda0:evt_item_set_position
-800ece50:evt_item_get_position
-800eced8:evt_item_flag_onoff
-800ecf80:evt_item_icon_flag_onoff
-800ed020:evt_item_set_alpha
-800ed0bc:evt_item_set_scale
-800ed12c:evt_item_wait_collected
-800ed188:evt_item_get_ptr
-800ed1dc:evt_item_arc_to
-800ed468:evt_item_player_hold
-800ed66c:evt_item_get_entry_name
-
-// wa1_02.c
-1,5,d2820:sammerDefsCh6
-1,5,d2cd0:sammerDefsEndgame
+// relocatable_module.c
+1,1,3e798:_prolog
 // more
-
-// temp_unk
-80203fc8:bowser_spawn_fire
-80207a24:luigi_boss_set_stats
-80207c6c:luigi_superjump_atk
-80220b88:uranoko_idk
-80483010:kameks_unk7
-8048389c:dark_broom_kamek_unk7
-804de244:skellobits_unk7
-804de028:skellobits_unk2
-804de5b4:skellobits_unk8
-1,1,00015af0:sp1_points
-801ffc88:npc_jugemu_toss_spiny
-801fff0c:lakitu_count_spinies
-8047db80:lakitu_onspawn_child
-802200c8:shellPart1UpdateFunc
-802201d8:shellPart2UpdateFunc
-8049376c:goomba_unk2_child
-8040b1f0:void_env_sound_setup_evt
-80457140:dimen_unk_fight_script_1
-80457190:dimen_unk_fight_script_2
-80459028:dimen_unk_fight_script_3
-8021907c:npc_tile_init_work
-80219118:npc_tile_setup_work
-804b4f80:npc_tile_common_onspawn_evt
-80439b70:spinyDefenses
-804e3cb8:spinyUnk2c
-802362d8:spinyUpdateFunc
-8040a7e8:whacka_anim_defs
-8040a7c8:whacka_defenses
-8040ad78:whacka_move_evt
-8040aaa8:whacka_onhit_evt
-803ff190:default_item_use_evt
-80439e58:npc_drop_item_evt
-80221578:backCursyaHit
-800a3548:effSpmVoltEntry
-800a2fe4:effItemThunderEntry
-800a3150:effItemThunderSetTargetMario
-
-801f9294:func_801f9294
-801f9cfc:func_801f9cfc
-801fa3d0:func_801fa3d0
-80202ea8:func_80202ea8
-80200f5c:func_80200f5c
-802052fc:func_802052fc
-80203608:func_80203608
-80203808:func_80203808
-8022e008:func_8022e008
-80206a84:func_80206a84
-802232c0:func_802232c0
-80221cf4:func_80221cf4
-801d9a88:func_801d9a88
-802355f8:func_802355f8
-801d8d94:func_801d8d94
-802259f0:func_802259f0
-801f6514:func_801f6514
-801d7d74:func_801d7d74
-8021eaac:func_8021eaac
-8021e8ac:func_8021e8ac
-80234368:func_80234368
-80234d3c:func_80234d3c
-80234fd4:func_80234fd4
-8021259c:func_8021259c
-8024b198:func_8024b198
-8024bc8c:func_8024bc8c
-801f8220:func_801f8220
-8026fac8:OSGetMEM1ArenaHi
-8026fae0:OSGetMEM1ArenaLo
-80295A5C:MEMCreateExpHeapEx
-80295B0C:MEMDestroyExpHeap
-
-801e26b0:npc_zunbaba_init_work
-801da3f0:npcZunbabaSegmentDispCb
-801da5a8:npcZunbabaHeadDispCb
-801e0678:func_801e0678
-805ae9f0:zunbaba_wp
-
-8043bc68:evt_8043bc68

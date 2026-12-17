@@ -7,7 +7,8 @@ CPP_WRAPPER(wii::gx)
 
 #define GX_VFILTER_SZ 7
 
-typedef struct _GXRenderModeObj {
+typedef struct _GXRenderModeObj
+{
     u32 tvInfo; ///< [+0x0]
     u16 fbWidth; ///< [+0x4]
     u16 efbHeight; ///< [+0x6]
@@ -48,8 +49,8 @@ void GXSetCopyFilter(GXBool, const u8 sample_pattern[12][2], GXBool,
                      const u8 vfilter[GX_VFILTER_SZ]);
 
 UNKNOWN_FUNCTION(GXSetDispCopyGamma)
-void GXCopyDisp(void*, GXBool);
-void GXCopyTex(void*, GXBool);
+void GXCopyDisp(void *, GXBool);
+void GXCopyTex(void *, GXBool);
 
 UNKNOWN_FUNCTION(GXClearBoundingBox)
 UNKNOWN_FUNCTION(GXReadBoundingBox)

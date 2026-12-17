@@ -2,9 +2,9 @@
 
 #include <common.h>
 #include <evt_cmd.h>
-#include <spm/npcdrv.h>
-#include <spm/mario.h>
 #include <spm/effdrv.h>
+#include <spm/mario/mario.h>
+#include <spm/npcdrv.h>
 
 CPP_WRAPPER(spm::temp_unk)
 

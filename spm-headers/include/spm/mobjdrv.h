@@ -6,7 +6,7 @@
 
 #include <common.h>
 #include <spm/hitdrv.h>
-#include <spm/itemdrv.h>
+#include <spm/item/itemdrv.h>
 #include <spm/mapdrv.h>
 #include <wii/mtx.h>
 
@@ -20,25 +20,25 @@ USING(spm::mapdrv::MapFileJoint)
 USING(wii::mtx::Vec3)
 
 struct _MobjEntry;
-typedef s32 (MobjUpdateFunc)(struct _MobjEntry * entry);
+typedef s32(MobjUpdateFunc)(struct _MobjEntry * entry);
 
 typedef struct
 {
-/* 0x0 */ s32 itemId;
-/* 0x4 */ s32 chance;
+    s32 itemId; ///< [0x0]
+    s32 chance; ///< [0x4]
 } MobjDropItem;
 SIZE_ASSERT(MobjDropItem, 0x8)
 
 typedef struct
 {
-/* 0x00 */ struct _HitObj * hitObj; 
-/* 0x04 */ char name[16];
-/* 0x14 */ u8 unknown_0x14[0x1c - 0x14];
+    struct _HitObj * hitObj;  ///< [0x0]
+    char name[16]; ///< [0x4]
+    u8 unknown_0x14[0x1c - 0x14]; ///< [0x14]
     /*
         MapFileJoint ends in a VLA, so it can't be used directly here
     */
-/* 0x1C */ u8 joint[sizeof(MapFileJoint)];
-/* 0x84 */ u8 unknown_0x84[0x88 - 0x84];
+    u8 joint[sizeof(MapFileJoint)]; ///< [0x1C]
+    u8 unknown_0x84[0x88 - 0x84]; ///< [0x84]
 } MobjJoint;
 SIZE_ASSERT(MobjJoint, 0x88)
 
@@ -49,64 +49,64 @@ typedef struct _MobjEntry
         0x1 is active
         Others unknown
     */
-/* 0x000 */ u32 flag0;
-/* 0x004 */ u32 flag4;
-/* 0x008 */ char instanceName[16];
-/* 0x018 */ Vec3 pos;
-/* 0x024 */ Vec3 scale;
-/* 0x030 */ Vec3 rotation;
-/* 0x03C */ u8 unknown_0x3c[0x48 - 0x3c];
-/* 0x048 */ s32 animPoseId;
-/* 0x04C */ u8 objAlpha;
-/* 0x04D */ u8 cullObjAlpha;
-/* 0x04E */ u8 cullColMaskAlpha;
-/* 0x04F */ u8 cullOutlineAlpha;
-/* 0x050 */ u8 unknown_0x50[0x5c - 0x50];
+    u32 flag0; ///< [0x0]
+    u32 flag4; ///< [0x4]
+    char instanceName[16]; ///< [0x8]
+    Vec3 pos; ///< [0x18]
+    Vec3 scale; ///< [0x24]
+    Vec3 rotation; ///< [0x30]
+    u8 unknown_0x3c[0x48 - 0x3c]; ///< [0x3C]
+    s32 animPoseId; ///< [0x48]
+    u8 objAlpha; ///< [0x4C]
+    u8 cullObjAlpha; ///< [0x4D]
+    u8 cullColMaskAlpha; ///< [0x4E]
+    u8 cullOutlineAlpha; ///< [0x4F]
+    u8 unknown_0x50[0x5c - 0x50]; ///< [0x50]
     /*
         0 is 3D joint
         1 is 2D joint
         2 is unknown
     */
-/* 0x05C */ MobjJoint joints[3];
-/* 0x1F4 */ Vec3 objSize;
-/* 0x200 */ Vec3 translation;
-/* 0x20C */ s32 offscreenId;
-/* 0x210 */ union
-            {
-                MobjDropItem * items;
-                s32 item;
-            };
-/* 0x214 */ u8 unknown_0x214[0x218 - 0x214];
-/* 0x218 */ ItemEntry * itemEntry;
-/* 0x21C */ u8 unknown_0x21c[0x230 - 0x21c];
-/* 0x230 */ void * userWork;
-/* 0x234 */ u8 unknown_0x234[0x23c - 0x234];
-/* 0x23C */ s32 evtId; // id of the EvtEntry from mobjRunEvent
-/* 0x240 */ MobjUpdateFunc * updateFunction; // runs every frame in mobjMain
-/* 0x244 */ EvtScriptCode * interactScript; // ran when the player interacts with the object
-/* 0x248 */ EvtScriptCode * afterInteractScript; // usage varies by MOBJ
-/* 0x24C */ s32 state; // values vary by MOBJ
-/* 0x250 */ s32 unknown_0x250;
-/* 0x254 */ s32 collectedVar;
-/* 0x258 */ u8 unknown_0x258[0x2a8 - 0x258];
+    MobjJoint joints[3]; ///< [0x5C]
+    Vec3 objSize; ///< [0x1F4]
+    Vec3 translation; ///< [0x200]
+    s32 offscreenId; ///< [0x20C]
+    union ///< [0x210]
+    {
+        MobjDropItem * items;
+        s32 item;
+    };
+    u8 unknown_0x214[0x218 - 0x214]; ///< [0x214]
+    ItemEntry * itemEntry; ///< [0x218]
+    u8 unknown_0x21c[0x230 - 0x21c]; ///< [0x21C]
+    void * userWork; ///< [0x230]
+    u8 unknown_0x234[0x23c - 0x234]; ///< [0x234]
+    s32 evtId;  ///< [0x23C] id of the EvtEntry from mobjRunEvent
+    MobjUpdateFunc * updateFunction;  ///< [0x240] runs every frame in mobjMain
+    EvtScriptCode * interactScript;  ///< [0x244] ran when the player interacts with the object
+    EvtScriptCode * afterInteractScript;  ///< [0x248] usage varies by MOBJ
+    s32 state;  ///< [0x24C] values vary by MOBJ
+    s32 unknown_0x250; ///< [0x250]
+    s32 collectedVar; ///< [0x254]
+    u8 unknown_0x258[0x2a8 - 0x258]; ///< [0x258]
 } MobjEntry;
 SIZE_ASSERT(MobjEntry, 0x2a8)
 
 typedef struct // paired with a MobjEntry at the same index, unknown purpose
 {
-/* 0x00 */ Vec3 unknown_0x0;
-/* 0x0C */ Vec3 unknown_0xc;
+    Vec3 unknown_0x0; ///< [0x0]
+    Vec3 unknown_0xc; ///< [0xC]
 } MobjOtherEntry;
 SIZE_ASSERT(MobjOtherEntry, 0x18)
 
 typedef struct
 {
-/* 0x00 */ s32 entryCountMax; // 0x100
-/* 0x04 */ MobjEntry * entries; // array of entryCountMax length
-/* 0x08 */ u8 unknown_0x8[0x10 - 0x8];
-/* 0x10 */ MobjOtherEntry * otherEntries; // array of entryCountMax length
-/* 0x14 */ bool unkFlag;
-/* 0x15 */ u8 unknown_0x15[0x18 - 0x15];
+    s32 entryCountMax;  ///< [0x0] 0x100
+    MobjEntry * entries;  ///< [0x4] array of entryCountMax length
+    u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
+    MobjOtherEntry * otherEntries;  ///< [0x10] array of entryCountMax length
+    bool unkFlag; ///< [0x14]
+    u8 unknown_0x15[0x18 - 0x15]; ///< [0x15]
 } MobjWork;
 SIZE_ASSERT(MobjWork, 0x18)
 
@@ -203,5 +203,5 @@ const char * mobjGetModelName(MobjEntry * mobj);
 UNKNOWN_FUNCTION(func_8002eb60)
 void func_8002ed80();
 void func_8002ed90();
- 
+
 CPP_WRAPPER_END()

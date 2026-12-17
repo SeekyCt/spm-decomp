@@ -37,7 +37,7 @@
 
 #define PTR(addr) \
     ((s32)(addr))
-    
+
 #define EVT_NULLPTR (-EVTDAT_ADDR_BASE)
 
 #define EVT_BEGIN(symbol) \
