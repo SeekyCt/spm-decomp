@@ -1,7 +1,7 @@
 #include <common.h>
 #include <evt_cmd.h>
 #include <spm/evtmgr_cmd.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seqdrv.h>
 #include <spm/spmario.h>
 #include <spm/swdrv.h>
 #include <spm/system.h>

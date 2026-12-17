@@ -1,8 +1,8 @@
 #include <common.h>
 #include <spm/evtmgr_cmd.h>
 #include <spm/guide.h>
-#include <spm/mario.h>
-#include <spm/mario_pouch.h>
+#include <spm/mario/mario.h>
+#include <spm/mario/mario_pouch.h>
 #include <spm/memory.h>
 #include <spm/nandmgr.h>
 #include <spm/npcdrv.h>

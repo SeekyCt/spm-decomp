@@ -1,12 +1,12 @@
 #include <common.h>
-#include <spm/seq_game.h>
-#include <spm/seq_gameover.h>
-#include <spm/seq_load.h>
-#include <spm/seq_logo.h>
-#include <spm/seq_mapchange.h>
-#include <spm/seq_title.h>
-#include <spm/seqdef.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seq_game.h>
+#include <spm/seq/seq_gameover.h>
+#include <spm/seq/seq_load.h>
+#include <spm/seq/seq_logo.h>
+#include <spm/seq/seq_mapchange.h>
+#include <spm/seq/seq_title.h>
+#include <spm/seq/seqdef.h>
+#include <spm/seq/seqdrv.h>
 
 extern "C" {
 

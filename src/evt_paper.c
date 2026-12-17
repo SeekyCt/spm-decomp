@@ -1,5 +1,5 @@
 #include <spm/animdrv.h>
-#include <spm/evt_paper.h>
+#include <spm/evt/evt_paper.h>
 #include <spm/evtmgr_cmd.h>
 
 extern "C" {

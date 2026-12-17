@@ -2,11 +2,11 @@
 #include <spm/camdrv.h>
 #include <spm/fadedrv.h>
 #include <spm/hud.h>
-#include <spm/item_data.h>
-#include <spm/item_data_ids.h>
-#include <spm/mario.h>
-#include <spm/mario_pouch.h>
-#include <spm/seqdrv.h>
+#include <spm/item/item_data.h>
+#include <spm/item/item_data_ids.h>
+#include <spm/mario/mario.h>
+#include <spm/mario/mario_pouch.h>
+#include <spm/seq/seqdrv.h>
 #include <spm/spmario.h>
 #include <spm/spmario_snd.h>
 #include <spm/system.h>

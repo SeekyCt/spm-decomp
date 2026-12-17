@@ -4,10 +4,10 @@
 #include <spm/fadedrv.h>
 #include <spm/filemgr.h>
 #include <spm/hud.h>
-#include <spm/mario.h>
+#include <spm/mario/mario.h>
 #include <spm/memory.h>
-#include <spm/seq_title.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seq_title.h>
+#include <spm/seq/seqdrv.h>
 #include <spm/spmario.h>
 #include <spm/spmario_snd.h>
 #include <spm/system.h>

@@ -25,11 +25,11 @@
 #include <spm/hud.h>
 #include <spm/icondrv.h>
 #include <spm/imgdrv.h>
-#include <spm/itemdrv.h>
+#include <spm/item/itemdrv.h>
 #include <spm/lightdrv.h>
 #include <spm/mapdrv.h>
-#include <spm/mario.h>
-#include <spm/mario_pouch.h>
+#include <spm/mario/mario.h>
+#include <spm/mario/mario_pouch.h>
 #include <spm/memory.h>
 #include <spm/mobjdrv.h>
 #include <spm/msgdrv.h>
@@ -39,7 +39,7 @@
 #include <spm/pausewin.h>
 #include <spm/relmgr.h>
 #include <spm/romfont.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seqdrv.h>
 #include <spm/shadowdrv.h>
 #include <spm/spmario.h>
 #include <spm/spmario_snd.h>

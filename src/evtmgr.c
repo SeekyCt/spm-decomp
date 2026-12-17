@@ -1,4 +1,4 @@
-#include <spm/evt_msg.h>
+#include <spm/evt/evt_msg.h>
 #include <spm/evtmgr.h>
 #include <spm/evtmgr_cmd.h>
 #include <spm/memory.h>

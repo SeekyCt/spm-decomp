@@ -1,6 +1,6 @@
 #include <common.h>
-#include <spm/seqdef.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seqdef.h>
+#include <spm/seq/seqdrv.h>
 #include <spm/system.h>
 #include <msl/string.h>
 
