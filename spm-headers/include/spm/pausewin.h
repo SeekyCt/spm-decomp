@@ -148,8 +148,8 @@ typedef struct
 } PluswinWork;
 SIZE_ASSERT(PluswinWork, 0x1b8)
 
-DECOMP_STATIC(PluswinWork * pausewin_pluswinWp)
-DECOMP_STATIC(PausewinWork * pausewin_wp)
+DECOMP_STATIC(PluswinWork * pluswinWp)
+DECOMP_STATIC(PausewinWork * pausewinWp)
 DECOMP_STATIC(char pausewinCardDescBuf[512])
 
 PausewinEntry * pausewinGetEntry(s32 id);

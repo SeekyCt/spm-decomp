@@ -255,8 +255,8 @@ typedef struct
 } MapWork;
 SIZE_ASSERT(MapWork, 0x6ac)
 
-DECOMP_STATIC(MapWork mapdrv_work)
-DECOMP_STATIC(MapWork * mapdrv_wp)
+DECOMP_STATIC(MapWork mapWork)
+DECOMP_STATIC(MapWork * mapWp)
 
 /*
     Records when a MapObj/HitObj isn't found
@@ -320,7 +320,7 @@ MapObj * mapEntrySub(MapFileJoint * joint, MapObj * parent, Mtx34 mtx, bool isRo
 /*
     Creates the display list for a map entry
 */
-DECOMP_STATIC(void mapdrv_makeDisplayList(s32 mapEntryId))
+DECOMP_STATIC(void mapMakeDisplayList(s32 mapEntryId))
 
 UNKNOWN_FUNCTION(func_800808f0)
 
@@ -548,7 +548,7 @@ void mapSetColor(GXColor colour);
     Sets the colour of a MapObj (and its children)
 */
 void mapObjSetColor(const char * name, GXColor colour);
-DECOMP_STATIC(void mapdrv_setColor(MapObj * obj, GXColor colour, bool allowSiblings))
+DECOMP_STATIC(void _mapSetColor(MapObj * obj, GXColor colour, bool allowSiblings))
 void mapGrpSetColor(const char * name, GXColor colour);
 
 UNKNOWN_FUNCTION(spline_maketable)

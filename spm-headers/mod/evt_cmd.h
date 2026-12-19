@@ -8,7 +8,7 @@
 #include <spm/evtmgr_cmd.h>
 
 #define EVT_DECLARE_USER_FUNC(name, parameter_count) \
-    constexpr s32 name##_parameter_count = (parameter_count); \
+    inline constexpr s32 name##_parameter_count = (parameter_count); \
     s32 name(spm::evtmgr::EvtEntry * evt, bool isFirstCall);
 
 #define EVT_UNKNOWN_USER_FUNC(name) \

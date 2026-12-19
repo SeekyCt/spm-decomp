@@ -36,10 +36,10 @@ typedef struct
 } SwWork;
 SIZE_ASSERT(SwWork, 0x8)
 
-DECOMP_STATIC(s32 swdrv_gameCoinGswMap[])
-DECOMP_STATIC(AssignTblEntry swdrv_assign_tbl[])
-DECOMP_STATIC(SwWork swdrv_work)
-DECOMP_STATIC(SwWork * swdrv_wp)
+DECOMP_STATIC(s32 swGameCoinGswMap[])
+DECOMP_STATIC(AssignTblEntry swAssignTbl[])
+DECOMP_STATIC(SwWork swWork)
+DECOMP_STATIC(SwWork * swWp)
 
 /*
     Zeros all of the evt variables in SpmarioGlobals (GSW, GSWF, LSW, LSWF),

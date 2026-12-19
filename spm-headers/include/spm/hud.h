@@ -41,7 +41,7 @@ typedef struct
 } HudWork;
 SIZE_ASSERT(HudWork, 0x190)
 
-DECOMP_STATIC(HudWork * hud_wp)
+DECOMP_STATIC(HudWork * hudWp)
 
 void hudInit();
 void hudReInit();

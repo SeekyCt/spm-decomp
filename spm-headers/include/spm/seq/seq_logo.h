@@ -24,8 +24,8 @@ typedef struct
     s32 nandCheckEvtEntryId; ///< [0x1C]
 } SeqLogoWork;
 SIZE_ASSERT(SeqLogoWork, 0x20)
-DECOMP_STATIC(SeqLogoWork seq_logo_work)
-DECOMP_STATIC(SeqLogoWork * seq_logo_wp)
+DECOMP_STATIC(SeqLogoWork seq_logoWork)
+DECOMP_STATIC(SeqLogoWork * seq_logoWp)
 
 void seq_logoInit(SeqWork * work);
 void seq_logoMain(SeqWork * work);

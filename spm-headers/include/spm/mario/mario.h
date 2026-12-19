@@ -541,7 +541,7 @@ typedef struct
 } MarioWork;
 SIZE_ASSERT(MarioWork, 0x156c)
 
-DECOMP_STATIC(MarioWork mario_work)
+DECOMP_STATIC(MarioWork marioWork)
 
 typedef struct
 {
@@ -569,14 +569,14 @@ typedef struct
 SIZE_ASSERT(MarioMotFuncs, 0x8)
 
 // used to adjust marioGameSpeedScale for lag
-DECOMP_STATIC(s64 mario_mainLastRunTime)
+DECOMP_STATIC(s64 marioMainLastRunTime)
 
 /*
     In normal gameplay, this is 1.0 for every frame
     When lagging, this will increase so the game will try catch up
     Fast & slow flowers also double/half this
 */
-DECOMP_STATIC(f32 mario_gameSpeedScale)
+DECOMP_STATIC(f32 marioGameSpeedScale)
 
 UNKNOWN_FUNCTION(func_80121e18)
 
@@ -829,8 +829,8 @@ UNKNOWN_FUNCTION(func_801291f8)
 /*
     Converts a front/rear animation name to its rear/front equivalent
 */
-DECOMP_STATIC(const char * mario_toRearPose(const char * name))
-DECOMP_STATIC(const char * mario_toFrontPose(const char * name))
+DECOMP_STATIC(const char * toRearPose(const char * name))
+DECOMP_STATIC(const char * toFrontPose(const char * name))
 
 UNKNOWN_FUNCTION(func_801299f8)
 void func_80129d8c();

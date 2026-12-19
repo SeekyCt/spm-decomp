@@ -14,7 +14,7 @@ enum ParseValueType
 };
 
 void parseInit(const char * text, u32 length);
-DECOMP_STATIC(const char * parse_getTag(const char * text, s32 startIdx, s32 endIdx))
+DECOMP_STATIC(const char * parseGetTag(const char * text, s32 startIdx, s32 endIdx))
 bool parsePush(const char * tag);
 void parsePop();
 void parsePopNext();

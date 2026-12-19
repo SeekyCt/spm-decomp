@@ -14,7 +14,7 @@ void debugInit();
 void debugReInit();
 // OSPanic
 
-DECOMP_STATIC(DebugWork debug_work)
-DECOMP_STATIC(DebugWork * debug_wp)
+DECOMP_STATIC(DebugWork debugWork)
+DECOMP_STATIC(DebugWork * debugWp)
 
 CPP_WRAPPER_END()

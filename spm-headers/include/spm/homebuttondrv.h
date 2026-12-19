@@ -16,7 +16,7 @@ typedef struct
 } HomeButtonWork;
 SIZE_ASSERT(HomeButtonWork, 0xa0)
 
-DECOMP_STATIC(HomeButtonWork * homebuttondrv_wp)
+DECOMP_STATIC(HomeButtonWork * homebuttonWp)
 
 void homebuttonInit();
 UNKNOWN_FUNCTION(func_802418c8)

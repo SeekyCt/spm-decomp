@@ -27,12 +27,12 @@ typedef struct
 } RomfontWork;
 SIZE_ASSERT(RomfontWork, 0xc)
 
-DECOMP_STATIC(RomfontWork * romfont_wp)
-DECOMP_STATIC(RomfontWork romfont_work)
+DECOMP_STATIC(RomfontWork * romFontWp)
+DECOMP_STATIC(RomfontWork romFontWork)
 
 const char * romFontGetMessage(s32 id);
 void romFontInit();
-DECOMP_STATIC(void romfont_romFontMake())
+DECOMP_STATIC(void romFontMake())
 void ATTRIBUTE_FORMAT(printf, 5, 6) romFontPrintGX(f32 x, f32 y, f32 scale, GXColor colour,
                                                    const char * msg, ...);
 s32 romFontGetWidth(const char * message);

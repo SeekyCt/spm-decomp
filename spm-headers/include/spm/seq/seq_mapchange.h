@@ -24,8 +24,8 @@ typedef struct
 } SeqMapChangeWork;
 SIZE_ASSERT(SeqMapChangeWork, 0x74)
 
-DECOMP_STATIC(SeqMapChangeWork * seq_mapchange_wp)
-DECOMP_STATIC(SeqMapChangeWork seq_mapchange_work)
+DECOMP_STATIC(SeqMapChangeWork * seq_mapChangeWp)
+DECOMP_STATIC(SeqMapChangeWork seq_mapChangeWork)
 
 void seq_mapChangeInit(SeqWork * work);
 void seq_mapChangeExit(SeqWork * work);

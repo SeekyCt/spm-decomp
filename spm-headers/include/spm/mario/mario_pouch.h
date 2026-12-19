@@ -111,8 +111,8 @@ typedef struct
 } MarioPouchWork2;
 SIZE_ASSERT(MarioPouchWork2, 0x20)
 
-DECOMP_STATIC(MarioPouchWork mario_pouch_work)
-DECOMP_STATIC(MarioPouchWork mario_pouch_work2)
+DECOMP_STATIC(MarioPouchWork marioPouchWork)
+DECOMP_STATIC(MarioPouchWork marioPouchWork2)
 
 /*
     Returns a pointer to the MarioPouchWork / MarioPouchWork2 instance

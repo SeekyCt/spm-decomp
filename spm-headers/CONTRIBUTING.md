@@ -23,9 +23,6 @@
   - Follow patterns like `work`, `wp`, `entry`, `onoff`
 - Name types in PascalCase (for example, `EvtWork`)
 - Name functions, variables and fields in camelCase (for example, `evtEntry`)
-- Name file-local symbols as `<filename>_<name>` with `name` in camelCase (for
-  example, `evtmgr_someVariable`)
-- Name function-local symbols as `<functionname>_<name>` with `name` in camelCase
 - Name unknown functions present in all versions `func_80XXXXXX` and data
   `lbl_80XXXXXX` with their eu0 addresses
   - If not present in that version, name it `<type>_<version>_80XXXXXX` for a

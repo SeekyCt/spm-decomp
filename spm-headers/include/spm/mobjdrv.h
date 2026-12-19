@@ -110,7 +110,7 @@ typedef struct
 } MobjWork;
 SIZE_ASSERT(MobjWork, 0x18)
 
-DECOMP_STATIC(MobjWork * mobjdrv_wp)
+DECOMP_STATIC(MobjWork * mobjWp)
 
 UNKNOWN_FUNCTION(func_800297c0)
 UNKNOWN_FUNCTION(func_80029c34)

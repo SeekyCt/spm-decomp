@@ -120,19 +120,19 @@ typedef struct
 SIZE_ASSERT(EvtWork, 0xa0)
 
 // Next script id to use
-DECOMP_STATIC(s32 evtmgr_evtId)
+DECOMP_STATIC(s32 evtId)
 
 // Default speed for scripts
-DECOMP_STATIC(f32 evtmgr_evtSpd)
+DECOMP_STATIC(f32 evtSpd)
 
 // Number of scripts running
-DECOMP_STATIC(s32 evtmgr_evtMax)
+DECOMP_STATIC(s32 evtMax)
 
 // Numbers of entries in the priority table
-DECOMP_STATIC(s32 evtmgr_priTblNum)
+DECOMP_STATIC(s32 priTblNum)
 
 // Whether evtmgrMain is running
-DECOMP_STATIC(s32 evtmgr_runMainF)
+DECOMP_STATIC(s32 runMainF)
 
 /*
     Returns pointer to the EvtWork struct

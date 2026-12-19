@@ -51,7 +51,7 @@ typedef struct RpgWork
 } RpgWork; // sizeof 0x98
 SIZE_ASSERT(RpgWork, 0x98)
 
-DECOMP_STATIC(RpgWork * rpgdrv_wp)
+DECOMP_STATIC(RpgWork * rpgdrvWp)
 DECOMP_STATIC(const char * lbl_80def2c8[4])
 
 EVT_DECLARE(begin_rpg_parent_evt)

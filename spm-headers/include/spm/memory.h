@@ -99,7 +99,7 @@ typedef struct
 } HeapSize;
 SIZE_ASSERT(HeapSize, 0x8)
 
-DECOMP_STATIC(HeapSize memory_size_table[HEAP_COUNT])
+DECOMP_STATIC(HeapSize memSizeTable[HEAP_COUNT])
 
 typedef struct
 {
@@ -113,8 +113,8 @@ SIZE_ASSERT(MemWork, 0x78)
 SIZE_ASSERT(MemWork, 0x6c)
 #endif
 
-DECOMP_STATIC(MemWork memory_work)
-DECOMP_STATIC(MemWork * memory_wp)
+DECOMP_STATIC(MemWork memWork)
+DECOMP_STATIC(MemWork * memWp)
 
 typedef struct _SmartAllocation
 {
@@ -146,8 +146,8 @@ typedef struct
 } SmartWork;
 SIZE_ASSERT(SmartWork, 0xe01c)
 
-DECOMP_STATIC(SmartWork memory_smartWork)
-DECOMP_STATIC(SmartWork * memory_swp)
+DECOMP_STATIC(SmartWork memSmartWork)
+DECOMP_STATIC(SmartWork * memSwp)
 
 extern s32 g_bFirstSmartAlloc;
 

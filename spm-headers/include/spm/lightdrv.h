@@ -9,7 +9,7 @@ void lightReInit();
 void lightMain();
 UNKNOWN_FUNCTION(lightEntry)
 UNKNOWN_FUNCTION(lightNameToPtr)
-DECOMP_STATIC(UNKNOWN_FUNCTION(lightdrv_sort))
+DECOMP_STATIC(UNKNOWN_FUNCTION(lightSort))
 UNKNOWN_FUNCTION(lightGetNearObj)
 UNKNOWN_FUNCTION(lightGetAmbient)
 UNKNOWN_FUNCTION(lightGetCharaAmbient)

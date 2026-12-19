@@ -43,8 +43,8 @@ typedef struct
 } ItemEventWork;
 SIZE_ASSERT(ItemEventWork, 0x20)
 
-DECOMP_STATIC(ItemEventWork item_event_data_work)
-DECOMP_STATIC(ItemEventWork * item_event_data_wp)
+DECOMP_STATIC(ItemEventWork itemEventDataWork)
+DECOMP_STATIC(ItemEventWork * itemEventDataWp)
 
 /*
     Returns the script for an item in the table by id, or a fallback if the item isn't in there

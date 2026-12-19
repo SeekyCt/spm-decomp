@@ -47,8 +47,8 @@ typedef struct
 } DVDWork;
 SIZE_ASSERT(DVDWork, 0x8)
 
-DECOMP_STATIC(DVDWork dvdmgr_work)
-DECOMP_STATIC(DVDWork * dvdmgr_wp)
+DECOMP_STATIC(DVDWork dvdWork)
+DECOMP_STATIC(DVDWork * dvdWp)
 
 /*
     Initialises data used by dvdmgr functions
@@ -73,7 +73,7 @@ s32 DVDMgrRead(DVDEntry * entry, void * dest, s32 length, s32 offset);
 /*
     Calls an entry's callback
 */
-DECOMP_STATIC(void dvdmgr__cb(s32 result, DVDFileInfo * fileInfo))
+DECOMP_STATIC(void dvdCb(s32 result, DVDFileInfo * fileInfo))
 
 /*
     Read from a file asynchronously

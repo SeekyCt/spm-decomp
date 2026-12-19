@@ -46,7 +46,7 @@ typedef struct
 } ZunbabaWork;
 SIZE_ASSERT(ZunbabaWork, 0x84)
 
-DECOMP_STATIC(ZunbabaWork * zunbaba_wp)
+DECOMP_STATIC(ZunbabaWork * zunbabaWp)
 DECOMP_STATIC(ZunbabaSegmentAnimNames npcZunbabaSegmentAnimNames[8]) // Fracktail
 DECOMP_STATIC(ZunbabaSegmentAnimNames npcZanbabaSegmentAnimNames[8]) // Wracktail
 

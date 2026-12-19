@@ -32,7 +32,7 @@ cc008000:WGPIPE
 803fc7e8:item_data_map_lighten_evt
 803ff190:default_item_use_evt
 // sdata
-805adf00:item_event_data_wp
+805adf00:itemEventDataWp
 // more
 
 80025700:evt_item_event_free_work
@@ -60,7 +60,7 @@ cc008000:WGPIPE
 8002ed80:func_8002ed80
 8002ed90:func_8002ed90
 // data
-805adf10:mobjdrv_wp
+805adf10:mobjWp
 // more
 
 // msgdrv.c
@@ -73,8 +73,8 @@ cc008000:WGPIPE
 80033234:msgWindow_Main
 80033a40:msgWindow_Clear_Main
 //data
-80405bd8:msgdrv_msgIcon
-805adf18:msgdrv_msgw
+80405bd8:msgIcon
+805adf18:msgw
 // more
 
 // offscreendrv.c
@@ -118,8 +118,8 @@ cc008000:WGPIPE
 8003e5e0:select_disp2
 // data
 80326400:select_disp_arrow_move
-80406e98:winmgr_select_desc_tbl
-805adf48:winmgr_wp
+80406e98:select_desc_tbl
+805adf48:winMgrWp
 
 // acdrv.c
 8003eb4c:acInit
@@ -134,9 +134,9 @@ cc008000:WGPIPE
 8003f780:acNameToPtr
 8003f818:acMsgDisp
 // data
-80406ed8:acdrv_acDefs
+80406ed8:acDefs
 // sdata
-805adf50:acdrv_wp
+805adf50:wp
 
 // animdrv.c
 8004158c:animGetPtr
@@ -166,7 +166,7 @@ cc008000:WGPIPE
 8004de18:animPoseGetGroupIdx
 8004df54:animPoseGetGroupIdxSubname
 // data
-805adf58:animdrv_wp
+805adf58:animWp
 // more
 
 // camdrv.c
@@ -195,12 +195,12 @@ cc008000:WGPIPE
 8005b46c:dispCalcZ
 8005b524:dispGetCurWork
 // data
-8050b620:dispdrv_dispScissors
-805ae7c8:dispdrv_pDispWork
-805ae7cc:dispdrv_pSortWork
-805ae7d0:dispdrv_entry_n
-805ae7d4:dispdrv_currentWorkPtr
-805ae7d8:dispdrv_currentCallbackPtr
+8050b620:dispScissors
+805ae7c8:pDispWork
+805ae7cc:pDispSortWork
+805ae7d0:dispEntryN
+805ae7d4:dispCurrentWorkPtr
+805ae7d8:dispCurrentCallbackPtr
 // more
 
 // eff_sub.c
@@ -209,7 +209,7 @@ cc008000:WGPIPE
 8005f82c:effSubDisp
 8005fb00:effSubSetColorOverride
 // data
-805ae7e4:effsub_wp
+805ae7e4:effSubWp
 
 // effdrv.c
 800616e4:effEntryType
@@ -222,7 +222,7 @@ cc008000:WGPIPE
 800630b8:func_800630b8
 800631b8:effSetTargetNPC
 // data
-805adf90:effdrv_wp
+805adf90:effWp
 
 // fadedrv.c
 80065d60:fadeEntry
@@ -234,14 +234,14 @@ cc008000:WGPIPE
 80067908:fadeGetFadeInLength
 80067914:fadeSetTransitionLengths
 // more
-805ae828:fadedrv_wp
+805ae828:fadeWp
 
 // framedrv.c
 80067ab8:frameInit
 80067b24:frameMain
 80068708:frameWireEntry
 80069b8c:frameDisp
-805adfc8:framedrv_wp
+805adfc8:frameWp
 
 // hitdrv.c
 8006bac0:hitDelete
@@ -272,7 +272,7 @@ cc008000:WGPIPE
 80074690:iconNameToPtr
 80074814:iconFlagOn
 // sdata
-805adfd0:icondrv_wp
+805adfd0:iconWp
 // more
 
 // itemdrv.c
@@ -545,7 +545,7 @@ cc008000:WGPIPE
 8041a2b0:door_init_evt
 // more
 // sdata
-805ae020:evt_door_wp
+805ae020:evtDoorWp
 
 // evt_eff.c
 800e57bc:evt_eff
@@ -927,7 +927,7 @@ cc008000:WGPIPE
 804265e8:marioCharPoseNames
 80426608:marioCharBackPoseNames
 // sbss
-805ae8e8:mario_gameSpeedScale
+805ae8e8:marioGameSpeedScale
 // more
 
 // mario_fairy.c
@@ -1008,7 +1008,7 @@ cc008000:WGPIPE
 8014fdb0:pouchCheckFreeUseItem
 // more
 // bss
-80511a28:mario_pouch_work
+80511a28:marioPouchWork
 
 // mario_sbr.c
 801502bc:marioAdjustMoveDir
@@ -1070,7 +1070,7 @@ cc008000:WGPIPE
 8017a464:seq_mapChangeMain
 8017af98:_unload
 //sdata
-805ae0a8:seq_mapchange_wp
+805ae0a8:seq_mapChangeWp
 // more
 
 // seq_title.c
@@ -1104,10 +1104,10 @@ cc008000:WGPIPE
 
 // seq_load_sub.c
 // text
-8017d1ac:seq_load_sub_loadMain
+8017d1ac:loadMain
 8017e880:windowRenderMain
 // data
-805ae0d0:seq_load_sub_wp
+805ae0d0:seq_load_subWp
 
 // levelupwindow.c
 80180cd0:levelUpWindowInit
@@ -1119,7 +1119,7 @@ cc008000:WGPIPE
 801818e8:levelUpGetBackdropAlpha
 // data
 80513600:levelUpWindowWork
-805ae0d8:levelupwindow_wp
+805ae0d8:levelUpWindowWp
 805ae928:levelUpWindowState2Timer
 
 // charmwindow.c
@@ -1147,8 +1147,8 @@ cc008000:WGPIPE
 // more
 // data
 80513970:pausewinCardDescBuf
-805ae0f0:pausewin_pluswinWp
-805ae930:pausewin_wp
+805ae0f0:pluswinWp
+805ae930:pausewinWp
 // more
 
 // charpixlitemwin.c
@@ -1169,7 +1169,7 @@ cc008000:WGPIPE
 80199d98:hudUpdateStats
 8019a16c:hudDisp
 // data
-805ae100:hud_wp
+805ae100:hudWp
 // more
 
 // sptexture.c
@@ -1212,7 +1212,7 @@ cc008000:WGPIPE
 8019fc5c:fileAsyncf
 // more
     // sdata
-805ae130:filemgr_afp
+805ae130:fileAfp
 
 // fontmgr.c
 801a0070:FontDrawStart
@@ -1255,7 +1255,7 @@ cc008000:WGPIPE
 801a5134:gxsubDrawLine
 801a52e0:gxsubDrawSphere
 // data
-805ae138:gxsub_wp
+805ae138:gxsubWp
 
 // memory.c
 // text
@@ -1263,10 +1263,10 @@ cc008000:WGPIPE
 801a62f0:__memFree
 801a6e34:__dl__FPv
 // data
-8042a408:memory_size_table
+8042a408:memSizeTable
 // sdata
-805ae168:memory_wp
-805ae16c:memory_swp
+805ae168:memWp
+805ae16c:memSwp
 
 // parse.c
 801a6e9c:parseInit
@@ -1283,7 +1283,7 @@ cc008000:WGPIPE
 801a7c44:romFontGetWidth
 // more
 // sdata
-805ae170:romfont_wp
+805ae170:romFontWp
 
 // spmario.c
 // text
@@ -1302,7 +1302,7 @@ cc008000:WGPIPE
 // sdata
 805ae178:gp
 // sbss
-805ae9c1:spmario_doShutdown
+805ae9c1:doShutdown
 
 // DEMOInit.c
 801a94c8:DEMOBeforeRender
@@ -1349,7 +1349,7 @@ cc008000:WGPIPE
 8043bf30:npcTribes
 80449888:npcEnemyTemplates
 // sdata
-805ae188:npcdrv_wp
+805ae188:npcWp
 // more
 
 801d7d74:func_801d7d74
@@ -1381,7 +1381,7 @@ cc008000:WGPIPE
 804de244:skellobits_unk7
 804de5b4:skellobits_unk8
 804e3cb8:spinyUnk2c
-805ae9f0:zunbaba_wp
+805ae9f0:zunbabaWp
 
 801e5fd0:func_801e5fd0
 801f0d30:func_801f0d30
@@ -1485,7 +1485,7 @@ cc008000:WGPIPE
 8023e444:relMain
 8023e600:isRelLoaded
 // sdata
-805ae1a0:relmgr_wp
+805ae1a0:relWp
 805ae1a4:relDecompName
 805ae1a8:relCompName
 
@@ -1501,7 +1501,7 @@ cc008000:WGPIPE
 80240414:nandDeleteSaveMain
 // more
 // data
-805ae1b0:nandmgr_wp
+805ae1b0:nandWp
 
 // evt_nand.c
 8024154c:evt_nand_write_save
@@ -1518,13 +1518,13 @@ cc008000:WGPIPE
 80241914:homebuttonMain
 // more
 // data
-805ae1b8:homebuttondrv_wp
+805ae1b8:homebuttonWp
 
 // search.c
 8024602c:searchGetNpcMsg
 // more
 // data
-805ae1c0:search_wp
+805ae1c0:searchWp
 
 8024b198:func_8024b198
 8024bc8c:func_8024bc8c
@@ -1928,7 +1928,7 @@ cc008000:WGPIPE
 1,5,fe150:final_rpg_child_evt
 1,5,fe1cc:begin_rpg_parent_evt
 // bss
-1,6,1320:rpgdrv_wp
+1,6,1320:rpgdrvWp
 
 // an.c
 1,1,319ac:evt_an_init_tpl
@@ -1983,20 +1983,20 @@ cc008000:WGPIPE
 1,1,3e670:func_80c83f6c
 // data
 1,5,15ad78:danMapParts
-1,5,15adb8:dan_dokanDescs
-1,5,15aeb8:dan_mapDoorDescs
-1,5,15aef8:dan_flipsideLockItems
-1,5,15af00:dan_flopsideLockItems
+1,5,15adb8:danDokanDescs
+1,5,15aeb8:danMapDoorDescs
+1,5,15aef8:danFlipsideLockItems
+1,5,15af00:danFlopsideLockItems
 1,5,15af08:dan_lock_interact_evt
 1,5,15afe0:dan_lock_open_evt
 1,5,15b018:dan_enemy_room_init_evt
-1,5,15b3e0:dan_chestRoomDokanDesc
-1,5,15b400:dan_chestRoomMapDoorDescs
+1,5,15b3e0:danChestRoomDokanDesc
+1,5,15b400:danChestRoomMapDoorDescs
 1,5,15b440:dan_exit_pipe_sign_interact_evt
 1,5,15b478:dan_chest_open_evt
-1,5,15b5b0:dan_rotenShopItems
-1,5,15b6c8:dan_rotenShopDef
-1,5,15b6e0:dan_rotenTribeAnimDefs
+1,5,15b5b0:danRotenShopItems
+1,5,15b6c8:danRotenShopDef
+1,5,15b6e0:danRotenTribeAnimDefs
 1,5,15b720:dan_chest_room_init_evt
 1,5,15bf68:dan_30_map_door_desc
 1,5,15bf88:dan_30_dokan_desc

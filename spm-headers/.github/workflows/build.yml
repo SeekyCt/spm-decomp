@@ -4,10 +4,6 @@ on:
   push:
   pull_request:
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
   check-format:
     name: Check coding conventions
@@ -17,9 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
       - name: Run clang-format
-        run: |
-          shopt -s globstar nullglob
-          clang-format-23 --dry-run --Werror include/**/*.{h,hpp} mod/**/*.{h,hpp} decomp/**/*.{h,hpp}
+        run: ./tools/check_format.sh
   build:
     runs-on: ubuntu-latest
     container: ghcr.io/seekyct/spm-docker:v4

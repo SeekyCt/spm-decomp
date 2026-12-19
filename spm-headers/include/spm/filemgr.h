@@ -77,8 +77,8 @@ typedef struct
 } FileWork;
 SIZE_ASSERT(FileWork, 0x14)
 
-DECOMP_STATIC(FileWork filemgr_work)
-DECOMP_STATIC(FileWork * filemgr_afp)
+DECOMP_STATIC(FileWork fileWork)
+DECOMP_STATIC(FileWork * fileAfp)
 
 /*
     Initialise entries
@@ -127,7 +127,7 @@ DECOMP_STATIC(FileEntry * _fileAlloc(const char * path, s32 fileType, s32 unused
 */
 void fileFree(FileEntry * entry);
 
-DECOMP_STATIC(void filemgr_dvdReadDoneCallback(s32 result, DVDFileInfo * fileInfo))
+DECOMP_STATIC(void fileDvdReadDoneCallback(s32 result, DVDFileInfo * fileInfo))
 
 /*
     Loads a file asynchronously

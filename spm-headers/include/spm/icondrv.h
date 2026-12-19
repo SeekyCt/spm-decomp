@@ -502,8 +502,8 @@ typedef struct
 } IconWork;
 SIZE_ASSERT(IconWork, 0x10)
 
-DECOMP_STATIC(IconWork icondrv_work)
-DECOMP_STATIC(IconWork * icondrv_wp)
+DECOMP_STATIC(IconWork iconWork)
+DECOMP_STATIC(IconWork * iconWp)
 
 /*
     Initialise data used by icon functions

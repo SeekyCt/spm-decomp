@@ -179,11 +179,11 @@ typedef struct
 } AnimWork; // Uncertain size
 SIZE_ASSERT(AnimWork, 0x110)
 
-DECOMP_STATIC(AnimWork * animdrv_wp)
+DECOMP_STATIC(AnimWork * animWp)
 
 AnimWork * animGetPtr();
 OSTime animTimeGetTime();
-DECOMP_STATIC(void * animdrv_testAlloc(u32 size))
+DECOMP_STATIC(void * testAlloc(u32 size))
 void animInit();
 void animMain();
 UNKNOWN_FUNCTION(textureGroupEntry)

@@ -718,8 +718,8 @@ typedef struct
 } NPCWork;
 SIZE_ASSERT(NPCWork, 0xb48)
 
-DECOMP_STATIC(NPCWork npcdrv_work)
-DECOMP_STATIC(NPCWork * npcdrv_wp)
+DECOMP_STATIC(NPCWork npcWork)
+DECOMP_STATIC(NPCWork * npcWp)
 
 typedef bool(EnemyCanSpawnFunction)();
 

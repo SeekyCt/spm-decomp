@@ -16,7 +16,7 @@ typedef struct
 } SearchWork;
 SIZE_ASSERT(SearchWork, 0x4a8)
 
-DECOMP_STATIC(SearchWork * search_wp)
+DECOMP_STATIC(SearchWork * searchWp)
 
 const char * searchGetNpcMsg(NPCEntry * npc);
 

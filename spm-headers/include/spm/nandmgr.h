@@ -102,8 +102,8 @@ SIZE_ASSERT(NandWork, 0x1c8)
 SIZE_ASSERT(NandWork, 0x1bc)
 #endif
 
-DECOMP_STATIC(NandWork nandmgr_work)
-DECOMP_STATIC(NandWork * nandmgr_wp)
+DECOMP_STATIC(NandWork nandWork)
+DECOMP_STATIC(NandWork * nandWp)
 
 /*
     Initialises banner, work and saves
@@ -239,11 +239,11 @@ void nandDeleteSaveMain();
 /*
     Callback for NAND library functions
 */
-DECOMP_STATIC(void nandmgr_genericCallback(s32 result, NANDCommandBlock * commandBlock))
+DECOMP_STATIC(void nandGenericCallback(s32 result, NANDCommandBlock * commandBlock))
 
 /*
     Unique callback for NANDCheck
 */
-DECOMP_STATIC(void nandmgr_checkCallback(s32 result, NANDCommandBlock * commandBlock))
+DECOMP_STATIC(void nandCheckCallback(s32 result, NANDCommandBlock * commandBlock))
 
 CPP_WRAPPER_END()

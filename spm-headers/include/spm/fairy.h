@@ -70,9 +70,9 @@ typedef struct
 } FairyWork;
 SIZE_ASSERT(FairyWork, 0x368)
 
-DECOMP_STATIC(FairyWork fairy_work)
+DECOMP_STATIC(FairyWork fairyWork)
 
-DECOMP_STATIC(const char * fairy_extraAnimPoseNames[2])
+DECOMP_STATIC(const char * fairyExtraAnimPoseNames[2])
 
 UNKNOWN_FUNCTION(func_8011bc08)
 UNKNOWN_FUNCTION(func_8011c4d8)

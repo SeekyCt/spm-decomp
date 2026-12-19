@@ -66,24 +66,24 @@ SIZE_ASSERT(SpmarioGlobals, 0x1b08)
 extern SpmarioGlobals * gp;
 extern SpmarioGlobals spmario;
 
-DECOMP_STATIC(OSThread * spmario_pMainThread)
+DECOMP_STATIC(OSThread * pMainThread)
 extern s32 _spmarioSystemLevel;
-DECOMP_STATIC(s32 spmario_resetCode)
-DECOMP_STATIC(s8 spmario_doReturnToMenu)
-DECOMP_STATIC(s8 spmario_doHomeButtonRestart)
-DECOMP_STATIC(s8 spmario_doShutdown)
-DECOMP_STATIC(s8 spmario_doResetButtonRestart)
-DECOMP_STATIC(s32 spmario_startTick)
-DECOMP_STATIC(s32 spmario_unusedZero)
+DECOMP_STATIC(s32 resetCode)
+DECOMP_STATIC(s8 doReturnToMenu)
+DECOMP_STATIC(s8 doHomeButtonRestart)
+DECOMP_STATIC(s8 doShutdown)
+DECOMP_STATIC(s8 doResetButtonRestart)
+DECOMP_STATIC(s32 startTick)
+DECOMP_STATIC(s32 spmarioUnusedZero)
 
 void spmarioInit();
 void spmarioMain();
 void spmarioDisp();
 void spmarioSystemLevel(s32 level);
 s32 spmarioGetSystemLevel();
-DECOMP_STATIC(UNKNOWN_FUNCTION(spmario_viPostCallback))
-DECOMP_STATIC(UNKNOWN_FUNCTION(spmario_wiiDvdCheckThread))
-DECOMP_STATIC(UNKNOWN_FUNCTION(spmario_wiiRumbleCheck))
+DECOMP_STATIC(UNKNOWN_FUNCTION(viPostCallback))
+DECOMP_STATIC(UNKNOWN_FUNCTION(wiiDvdCheckThread))
+DECOMP_STATIC(UNKNOWN_FUNCTION(wiiRumbleCheck))
 void resetButtonRestart();
 void shutdownConsole();
 void homeButtonRestart();

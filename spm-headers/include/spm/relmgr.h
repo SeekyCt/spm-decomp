@@ -24,9 +24,9 @@ typedef struct
 } RelWork;
 SIZE_ASSERT(RelWork, 0xc)
 
-DECOMP_STATIC(RelWork * relmgr_wp)
-DECOMP_STATIC(const char * relmgr_relDecompName)
-DECOMP_STATIC(const char * relmgr_relCompName)
+DECOMP_STATIC(RelWork * relWp)
+DECOMP_STATIC(const char * relDecompName)
+DECOMP_STATIC(const char * relCompName)
 
 /*
     Sets the rel loaded bool to false

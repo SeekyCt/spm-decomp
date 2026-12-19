@@ -15,17 +15,17 @@ USING(wii::mtx::Mtx34)
 USING(wii::mtx::Vec3)
 
 // Color of text, alpha ignored
-DECOMP_STATIC(GXColor fontmgr_fontColor)
+DECOMP_STATIC(GXColor fontColor)
 // Alpha of text
-DECOMP_STATIC(u8 fontmgr_fontAlpha)
+DECOMP_STATIC(u8 fontAlpha)
 // Whether the font edge is turned on
-DECOMP_STATIC(s32 fontmgr_fontEdge)
-DECOMP_STATIC(u8 fontmgr_lbl_805ae994)
-DECOMP_STATIC(void * fontmgr_pfh)
-DECOMP_STATIC(u32 fontmgr_lbl_805ae99c)
-DECOMP_STATIC(u32 fontmgr_lbl_805ae9a0)
+DECOMP_STATIC(s32 fontEdge)
+DECOMP_STATIC(u8 lbl_805ae994)
+DECOMP_STATIC(void * fontPfh)
+DECOMP_STATIC(u32 lbl_805ae99c)
+DECOMP_STATIC(u32 lbl_805ae9a0)
 // Scale of text
-DECOMP_STATIC(f32 fontmgr_fontScale[3])
+DECOMP_STATIC(f32 fontScale[3])
 
 /*
     Loads the font from disc

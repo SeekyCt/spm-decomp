@@ -51,8 +51,8 @@ typedef struct
 } AcWork;
 SIZE_ASSERT(AcWork, 0x8)
 
-DECOMP_STATIC(AcWork acdrv_work)
-DECOMP_STATIC(AcWork * acdrv_wp)
+DECOMP_STATIC(AcWork acWork)
+DECOMP_STATIC(AcWork * acWp)
 
 typedef struct
 {
@@ -64,8 +64,8 @@ typedef struct
 } AcDef;
 SIZE_ASSERT(AcDef, 0x14)
 
-DECOMP_STATIC(AcDef acdrv_acDefs[19])
-DECOMP_STATIC(SmartAllocation * acdrv_lp)
+DECOMP_STATIC(AcDef acDefs[19])
+DECOMP_STATIC(SmartAllocation * acLp)
 
 /*
     Allocates entries

@@ -52,11 +52,11 @@ typedef struct
 } GuideWork;
 SIZE_ASSERT(GuideWork, 0xb4)
 
-DECOMP_STATIC(GuideWork guide_work)
+DECOMP_STATIC(GuideWork guideWork)
 
 typedef void(GuideRunModeFunc)(GuideWork * work);
 
-DECOMP_STATIC(GuideRunModeFunc * guide_runModeMainFuncs[6])
+DECOMP_STATIC(GuideRunModeFunc * guideRunModeMainFuncs[6])
 
 /*
     Returns a pointer to guideWork

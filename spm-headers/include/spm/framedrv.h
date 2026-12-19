@@ -98,7 +98,7 @@ typedef struct
 } FrameWork;
 SIZE_ASSERT(FrameWork, 0x8)
 
-DECOMP_STATIC(FrameWork * framedrv_wp)
+DECOMP_STATIC(FrameWork * frameWp)
 
 void frameInit();
 

@@ -24,8 +24,8 @@ typedef struct
 } GxsubWork;
 SIZE_ASSERT(GxsubWork, 0xc)
 
-DECOMP_STATIC(GxsubWork gxsub_work)
-DECOMP_STATIC(GxsubWork * gxsub_wp)
+DECOMP_STATIC(GxsubWork gxsubWork)
+DECOMP_STATIC(GxsubWork * gxsubWp)
 
 void gxsubInit_Tpl(TPLHeader * tpl);
 void gxsubDrawTextureMtx(u32 texId, Mtx34 mtx, GXColor colour);

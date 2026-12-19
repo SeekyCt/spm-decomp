@@ -59,9 +59,9 @@ typedef struct
 } SeqLoadSubWork;
 SIZE_ASSERT(SeqLoadSubWork, 0x5C)
 
-DECOMP_STATIC(SeqLoadSubWork * seq_load_sub_wp)
+DECOMP_STATIC(SeqLoadSubWork * seq_load_subWp)
 
-DECOMP_STATIC(s32 seq_load_sub_loadMain())
+DECOMP_STATIC(s32 loadMain())
 DECOMP_STATIC(SeqLoadButtonDef seq_loadWindowButtonDefs[7])
 DECOMP_STATIC(SeqLoadButtonDef seq_loadWindowButtonDefs_EraseCopy[7])
 

@@ -64,7 +64,7 @@ typedef struct _WindowEntry
 SIZE_ASSERT(WindowEntry, 0x48)
 
 #define WINDOW_MAX 7
-DECOMP_STATIC(WindowEntry * windowdrv_wp) // array of WINDOW_MAX
+DECOMP_STATIC(WindowEntry * windowWp) // array of WINDOW_MAX
 
 /*
     Used by windowDispGX_System to animate the background

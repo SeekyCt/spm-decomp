@@ -37,10 +37,10 @@ typedef struct
 } WinmgrSelectDesc;
 SIZE_ASSERT(WinmgrSelectDesc, 0x8)
 
-DECOMP_STATIC(WindowDesc winmgr_select_desc[2])
-DECOMP_STATIC(WindowDesc winmgr_select_recipe_desc[3]) // 3rd is unused
-DECOMP_STATIC(WindowDesc winmgr_select_card_desc[2])
-DECOMP_STATIC(WinmgrSelectDesc winmgr_select_desc_tbl[8]) // index is winmgr select type
+DECOMP_STATIC(WindowDesc select_desc[2])
+DECOMP_STATIC(WindowDesc select_recipe_desc[3]) // 3rd is unused
+DECOMP_STATIC(WindowDesc select_card_desc[2])
+DECOMP_STATIC(WinmgrSelectDesc select_desc_tbl[8]) // index is winmgr select type
 
 typedef struct
 {
@@ -124,8 +124,8 @@ typedef struct
 } WinmgrWork;
 SIZE_ASSERT(WinmgrWork, 0x8)
 
-DECOMP_STATIC(WinmgrWork winmgr_work)
-DECOMP_STATIC(WinmgrWork * winmgr_wp)
+DECOMP_STATIC(WinmgrWork winMgrWork)
+DECOMP_STATIC(WinmgrWork * winMgrWp)
 
 DECOMP_STATIC(f32 select_disp_arrow_move[20])
 

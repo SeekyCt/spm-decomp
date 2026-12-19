@@ -36,7 +36,7 @@ typedef struct
 } EffSubWork;
 SIZE_ASSERT(EffSubWork, 0x100)
 
-DECOMP_STATIC(EffSubWork * effsub_wp)
+DECOMP_STATIC(EffSubWork * effSubWp)
 
 void effSubMain();
 void func_8005c47c(f32 p1, EffdataHeader * p2, s32 p3, Mtx34 p4, u8 p5, s32 p6);

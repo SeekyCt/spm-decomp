@@ -44,7 +44,7 @@ typedef struct
 } FadeWork;
 SIZE_ASSERT(FadeWork, 0x260)
 
-DECOMP_STATIC(FadeWork * fadedrv_wp)
+DECOMP_STATIC(FadeWork * fadeWp)
 
 void fadeInit();
 void fadeEntry(s32 transitionType, s32 lengthMsec, GXColor colour);

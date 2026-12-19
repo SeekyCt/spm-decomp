@@ -28,11 +28,11 @@ typedef struct
 } DispEntry;
 SIZE_ASSERT(DispEntry, 0x10)
 
-DECOMP_STATIC(DispEntry * dispdrv_pDispWork)
-DECOMP_STATIC(DispEntry ** dispdrv_pSortWork)
-DECOMP_STATIC(s32 dispdrv_entry_n)
-DECOMP_STATIC(DispEntry * dispdrv_currentWorkPtr)
-DECOMP_STATIC(DispCallback * dispdrv_currentCallbackPtr)
+DECOMP_STATIC(DispEntry * pDispWork)
+DECOMP_STATIC(DispEntry ** pDispSortWork)
+DECOMP_STATIC(s32 dispEntryN)
+DECOMP_STATIC(DispEntry * dispCurrentWorkPtr)
+DECOMP_STATIC(DispCallback * dispCurrentCallbackPtr)
 
 typedef struct
 {
@@ -43,7 +43,7 @@ typedef struct
 } DispScissor;
 SIZE_ASSERT(DispScissor, 0x10)
 
-DECOMP_STATIC(DispScissor dispdrv_dispScissors[0x20])
+DECOMP_STATIC(DispScissor dispScissors[0x20])
 
 /*
     Initialise data used by dispdrv functions
@@ -59,7 +59,7 @@ void dispEntry(s8 cameraId, s8 renderMode, f32 z, DispCallback * callback, void 
 void dispSetCurScissor(s32 scissorNo);
 void dispSetScissor(s32 id, u32 field_0, u32 field_4, u32 field_8, u32 field_c);
 
-DECOMP_STATIC(bool dispdrv__sort(DispEntry ** lhs, DispEntry ** rhs))
+DECOMP_STATIC(bool __dispSort(DispEntry ** lhs, DispEntry ** rhs))
 void dispSort();
 
 /*

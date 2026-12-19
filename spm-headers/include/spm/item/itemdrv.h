@@ -227,8 +227,8 @@ typedef struct
 } ItemWork;
 SIZE_ASSERT(ItemWork, 0x80)
 
-DECOMP_STATIC(ItemWork itemdrv_work)
-DECOMP_STATIC(ItemWork * itemdrv_wp)
+DECOMP_STATIC(ItemWork itemWork)
+DECOMP_STATIC(ItemWork * itemWp)
 
 /*
     Returns a pointer to the ItemWork instance

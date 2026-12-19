@@ -48,8 +48,8 @@ typedef struct
 } WpadWork;
 SIZE_ASSERT(WpadWork, 0x9dc8)
 
-DECOMP_STATIC(WpadWork wpadmgr_work)
-DECOMP_STATIC(WpadWork * wpadmgr_wp)
+DECOMP_STATIC(WpadWork wpadWork)
+DECOMP_STATIC(WpadWork * wpadWp)
 
 /*
     Returns the pointer to the WpadWork instance

@@ -127,8 +127,8 @@ typedef union
     EffTarget_Guide guide;
 } EffTargetUnion;
 
-DECOMP_STATIC(EffWork effdrv_work)
-DECOMP_STATIC(EffWork * effdrv_wp)
+DECOMP_STATIC(EffWork effWork)
+DECOMP_STATIC(EffWork * effWp)
 
 /*
     Allocates entries

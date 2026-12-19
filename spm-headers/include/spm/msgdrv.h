@@ -77,8 +77,8 @@ typedef struct
 } MsgWork;
 SIZE_ASSERT(MsgWork, 0x98)
 
-DECOMP_STATIC(MsgWork * msgdrv_msgw)
-DECOMP_STATIC(MsgWork msgdrv_work)
+DECOMP_STATIC(MsgWork * msgw)
+DECOMP_STATIC(MsgWork msgWork)
 
 typedef struct
 {
@@ -94,7 +94,7 @@ typedef struct
 } IconNameIdDef;
 SIZE_ASSERT(IconNameIdDef, 0x8)
 
-DECOMP_STATIC(IconNameIdDef msgdrv_msgIcon[24])
+DECOMP_STATIC(IconNameIdDef msgIcon[24])
 
 typedef struct
 {
@@ -106,9 +106,9 @@ typedef struct
 SIZE_ASSERT(MsgTalkSfxGroup, 0x10)
 
 // index MsgSpeaker.talkSfxGroup
-DECOMP_STATIC(MsgTalkSfxGroup * msgdrv_talkSfxGroups[14])
+DECOMP_STATIC(MsgTalkSfxGroup * msgTalkSfxGroups[14])
 //  index MsgSpeaker.talkSfxGroup
-DECOMP_STATIC(const char * msgdrv_skipSfx[16])
+DECOMP_STATIC(const char * msgSkipSfx[16])
 
 typedef struct
 {
@@ -117,16 +117,16 @@ typedef struct
 } MsgOpenCloseSfxGroup;
 SIZE_ASSERT(MsgOpenCloseSfxGroup, 0x8)
 // index WindowEntry.type
-DECOMP_STATIC(MsgOpenCloseSfxGroup msgdrv_openCloseSfxGroups[32])
+DECOMP_STATIC(MsgOpenCloseSfxGroup msgOpenCloseSfxGroups[32])
 
 // "msg/XX"
 // index gp->language
-DECOMP_STATIC(const char * msgdrv_language_dir[8])
+DECOMP_STATIC(const char * msgLanguageDir[8])
 
 /*
     Closes file and sets discReadFinished
 */
-DECOMP_STATIC(void msgdrv_dvdCb(s32 result, DVDFileInfo * fileInfo))
+DECOMP_STATIC(void msgDvdCb(s32 result, DVDFileInfo * fileInfo))
 
 /*
     Initialises data and starts the async load of global.txt
@@ -187,7 +187,7 @@ UNKNOWN_FUNCTION(msgDispKeyWait_render)
 */
 void msgAnalize(SmartAllocation * speakerSp, const char * msg);
 
-DECOMP_STATIC(s32 msgdrv_msg_compare(void * param_1, void * param_2))
+DECOMP_STATIC(s32 msg_compare(void * param_1, void * param_2))
 
 /*
     Returns the contents of a message by name
@@ -201,7 +201,7 @@ const char * msgSearch(const char * msgName);
 */
 const char * msgSearchNoFallback(const char * msgName);
 
-DECOMP_STATIC(bool msgdrv__ismbblead(char param_1))
+DECOMP_STATIC(bool _ismbblead(char param_1))
 
 /*
     Splits a message command into tag and value

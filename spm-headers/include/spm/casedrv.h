@@ -84,8 +84,8 @@ typedef struct
 } CaseWork;
 SIZE_ASSERT(CaseWork, 0x10)
 
-DECOMP_STATIC(CaseWork casedrv_work)
-DECOMP_STATIC(CaseWork * casedrv_wp)
+DECOMP_STATIC(CaseWork caseWork)
+DECOMP_STATIC(CaseWork * caseWp)
 
 /*
     Allocates entries
