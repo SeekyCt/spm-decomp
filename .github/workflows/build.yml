@@ -19,18 +19,11 @@ jobs:
     name: Check coding conventions (spm-headers)
     runs-on: ubuntu-latest
     container: ghcr.io/seekyct/spm-docker:v4
-    defaults:
-      run:
-        shell: bash
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
       - name: Run clang-format
-        run: |
-          shopt -s globstar nullglob
-          cd spm-headers
-          clang-format-23 --dry-run --Werror include/**/*.{h,hpp} mod/**/*.{h,hpp} decomp/**/*.{h,hpp}
-
+        run: ./spm-headers/tools/check_format.sh
   build:
     container: ghcr.io/seekyct/spm-docker-dtk:main
 
